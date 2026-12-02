@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, BellOff, BellRing, ChartColumn, ClipboardList, Compass, LogOut, MessageCircle } from "lucide-react";
+import { Bell, BellOff, BellRing, ChartColumn, ClipboardList, Compass, LogOut, MessageCircle, PenLine } from "lucide-react";
 
 type PushState = "loading" | "unsupported" | "denied" | "off" | "on" | "busy";
 
@@ -11,6 +11,7 @@ const TABS = [
   { href: "/admin/analyse", label: "Analyse", icon: ChartColumn },
   { href: "/admin/herkomst", label: "Herkomst", icon: Compass },
   { href: "/admin/intake", label: "Intake", icon: ClipboardList },
+  { href: "/admin/advies", label: "Advies", icon: PenLine },
   { href: "/admin/chat", label: "Vragen", icon: MessageCircle },
 ];
 
