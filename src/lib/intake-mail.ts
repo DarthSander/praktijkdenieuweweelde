@@ -28,6 +28,10 @@ function getTransport(): Transporter {
   return transporter;
 }
 
+// Waar de afbeeldingen in de mail vandaan komen. Een mailclient kan niets
+// met een relatief adres.
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.praktijkdenieuweweelde.nl").replace(/\/$/, "");
+
 // Strato verlangt dat het From-adres het geauthenticeerde postvak is.
 function getFrom(): string {
   const explicit = process.env.SMTP_FROM;
@@ -69,10 +73,10 @@ export async function sendIntakeMagicLink(args: {
             <!-- merkkop -->
             <tr>
               <td align="center" style="padding:8px 0 22px;">
-                <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;color:#946B66;letter-spacing:.3px;">
+                <div style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;color:#946B66;letter-spacing:.3px;">
                   Relatiepraktijk de Nieuwe Weelde
                 </div>
-                <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#8A7F7C;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;">
+                <div style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#8A7F7C;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;">
                   Relatietherapie aan huis · Tilburg
                 </div>
               </td>
@@ -80,13 +84,13 @@ export async function sendIntakeMagicLink(args: {
             <!-- kaart -->
             <tr>
               <td style="background:#ffffff;border-radius:16px;box-shadow:0 8px 30px rgba(94,82,79,.08);padding:40px 40px 36px;">
-                <h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;color:#6B6866;line-height:1.25;">
+                <h1 style="margin:0 0 18px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;color:#6B6866;line-height:1.25;">
                   Je intakeformulier
                 </h1>
-                <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
+                <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
                   ${greeting}
                 </p>
-                <p style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
+                <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
                   Fijn dat jullie aan de slag willen. Via onderstaande knop open je
                   jouw persoonlijke intakeformulier. Vul het rustig en zelfstandig in
                   &mdash; zo kan ik onze eerste afspraak goed voorbereiden.
@@ -96,23 +100,23 @@ export async function sendIntakeMagicLink(args: {
                   <tr>
                     <td align="center" bgcolor="#946B66" style="border-radius:9999px;">
                       <a href="${safeLink}" target="_blank"
-                         style="display:inline-block;padding:14px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:9999px;">
+                         style="display:inline-block;padding:14px 30px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:9999px;">
                         Open het intakeformulier
                       </a>
                     </td>
                   </tr>
                 </table>
-                <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#8A7F7C;">
+                <p style="margin:0 0 14px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#8A7F7C;">
                   Werkt de knop niet? Kopieer dan deze link in je browser:<br>
                   <a href="${safeLink}" target="_blank" style="color:#946B66;word-break:break-all;">${safeLink}</a>
                 </p>
-                <p style="margin:0 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#8A7F7C;">
+                <p style="margin:0 0 22px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#8A7F7C;">
                   Deze link is persoonlijk en blijft een beperkte tijd geldig.
                 </p>
                 <div style="border-top:1px solid #EDE6DD;padding-top:20px;">
-                  <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
+                  <p style="margin:0;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
                     Hartelijke groet,<br>
-                    <span style="font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#6B6866;">Eva Mulder</span><br>
+                    <span style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:18px;color:#6B6866;">Eva Mulder</span><br>
                     <span style="font-size:14px;color:#8A7F7C;">Relatietherapeut · de Nieuwe Weelde</span>
                   </p>
                 </div>
@@ -120,7 +124,7 @@ export async function sendIntakeMagicLink(args: {
             </tr>
             <!-- voettekst -->
             <tr>
-              <td align="center" style="padding:24px 16px 8px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.7;color:#A19890;">
+              <td align="center" style="padding:24px 16px 8px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12.5px;line-height:1.7;color:#A19890;">
                 Relatiepraktijk de Nieuwe Weelde · Tilburg e.o.<br>
                 <a href="mailto:info@praktijkdenieuweweelde.nl" style="color:#946B66;text-decoration:none;">info@praktijkdenieuweweelde.nl</a>
                 &nbsp;·&nbsp; 06 10096923
@@ -148,7 +152,7 @@ Relatiepraktijk de Nieuwe Weelde`;
   await getTransport().sendMail({
     from: getFrom(),
     to: args.toEmail,
-    subject: "Je intakeformulier — Relatiepraktijk de Nieuwe Weelde",
+    subject: "Je intakeformulier van Relatiepraktijk de Nieuwe Weelde",
     html,
     text,
   });
@@ -197,23 +201,26 @@ export async function sendAdviesKlaar(args: {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0EB;padding:32px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:32px;">
-        <tr><td style="font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#6B6866;padding-bottom:16px;">
+        <tr><td style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;color:#6B6866;padding-bottom:16px;">
           Je advies staat klaar
         </td></tr>
-        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-bottom:16px;">
+        <tr><td style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-bottom:16px;">
           ${aanhef}
         </td></tr>
-        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-bottom:24px;">
+        <tr><td style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-bottom:24px;">
           Ik heb naar je vraag gekeken. Je leest mijn antwoord via de knop hieronder. Die link is van jou alleen en werkt ${args.dagen} dagen.
         </td></tr>
         <tr><td style="padding-bottom:24px;">
-          <a href="${veiligeLink}" style="display:inline-block;background:#946B66;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:12px 22px 12px 22px;">Naar je advies</a>
+          <a href="${veiligeLink}" style="display:inline-block;background:#946B66;color:#ffffff;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:12px 22px 12px 22px;">Naar je advies</a>
         </td></tr>
-        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#8A7F7C;">
+        <tr><td style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#8A7F7C;">
           Werkt de knop niet, kopieer dan deze link:<br>${veiligeLink}
         </td></tr>
-        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-top:24px;">
-          Hartelijke groet,<br>Eva Mulder<br>Relatiepraktijk de Nieuwe Weelde
+        <tr><td style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-top:24px;">
+          Hartelijke groet,
+        </td></tr>
+        <tr><td style="padding-top:16px;">
+          <img src="${SITE}/handtekening-eva.png" width="420" alt="Eva Mulder, relatietherapeut, Praktijk de Nieuwe Weelde. Telefoon 06 10096923, info@praktijkdenieuweweelde.nl, www.praktijkdenieuweweelde.nl" style="display:block;width:100%;max-width:420px;height:auto;border:0;">
         </td></tr>
       </table>
     </td></tr>
@@ -233,7 +240,7 @@ Relatiepraktijk de Nieuwe Weelde`;
   await getTransport().sendMail({
     from: getFrom(),
     to: args.toEmail,
-    subject: "Je advies staat klaar — Relatiepraktijk de Nieuwe Weelde",
+    subject: "Je advies staat klaar",
     html,
     text,
   });
