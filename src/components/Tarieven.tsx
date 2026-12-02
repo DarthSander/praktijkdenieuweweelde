@@ -8,6 +8,7 @@ const plans = [
     price: 155,
     priceSuffix: ",-",
     per: "/ 75 minuten",
+    inclBtw: "€ 187,55 inclusief btw",
     features: [
       "Inclusief reiskosten binnen Tilburg",
       "IBCT methode",
@@ -39,6 +40,7 @@ const plans = [
     price: 125,
     priceSuffix: ",-",
     per: "/ 60 minuten",
+    inclBtw: "€ 151,25 inclusief btw",
     features: [
       "Inzicht in je eigen aandeel in terugkerende relatiepatronen",
       "Leren omgaan met verschillen en dat wat niet verandert",
@@ -75,10 +77,15 @@ export default function Tarieven() {
                   <p className="text-[#C4A4A0] text-xs italic">{plan.sessions}</p>
                 )}
               </div>
-              <p className="text-3xl font-bold text-[#6B6866] mb-8">
-                €{plan.price}{plan.priceSuffix}
-                <span className="text-base font-normal text-[#C4A4A0] ml-1">{plan.per}</span>
-              </p>
+              <div className="mb-8">
+                <p className="text-3xl font-bold text-[#6B6866]">
+                  €{plan.price}{plan.priceSuffix}
+                  <span className="text-base font-normal text-[#C4A4A0] ml-1">{plan.per}</span>
+                </p>
+                {plan.inclBtw && (
+                  <p className="text-[#C4A4A0] text-sm mt-1">{plan.inclBtw}</p>
+                )}
+              </div>
               <ul className="space-y-3 mb-8 flex-grow">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-center text-[#5E524F] text-sm">
@@ -102,7 +109,7 @@ export default function Tarieven() {
         </p>
 
         <p className="text-center text-xs text-[#C4A4A0] mt-3">
-          * De basisverzekering dekt het niet. Raadpleeg je aanvullende verzekering en je polisvoorwaarden om te kijken of je in aanmerking komt voor mogelijke vergoedingen. Tarieven zijn exclusief 21% btw.
+          * De basisverzekering dekt het niet. Raadpleeg je aanvullende verzekering en je polisvoorwaarden om te kijken of je in aanmerking komt voor mogelijke vergoedingen. De bedragen in lichte druk zijn inclusief 21% btw.
         </p>
       </div>
     </section>
