@@ -111,7 +111,7 @@ export default function Page() {
         Veel koppels twijfelen: zijn onze problemen wel ernstig genoeg voor therapie? Het korte antwoord: waarschijnlijk wel. Juist wachten tot de emmer overloopt maakt problemen erger. Onderzoek toont aan dat ook koppels die al jaren worstelen, aanzienlijk vooruitgang kunnen boeken.
       </p>
       <p>
-        Maar vroeg starten betekent meestal korter, minder pijnlijk en met meer energie werken aan jullie relatie. Een preventief traject, zoals de <Link href="/#tarieven">APK voor relaties</Link>, kan al veel verschil maken.
+        Maar vroeg starten betekent meestal korter, minder pijnlijk en met meer energie werken aan jullie relatie. Een preventief traject kan al veel verschil maken.
       </p>
 
       <h2>En als het heftiger is?</h2>

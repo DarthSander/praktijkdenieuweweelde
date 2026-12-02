@@ -17,18 +17,19 @@ const plans = [
     delay: "100",
   },
   {
-    title: "APK voor Relaties",
-    subtitle: "Preventieve check-up (3 sessies van 60 minuten)",
-    sessions: null,
-    price: 495,
+    title: "Online relatieadvies",
+    subtitle: "E\u00e9n vraag, \u00e9\u00e9n uitgewerkt antwoord",
+    sessions: "Zonder dat je een traject ingaat",
+    price: 95,
     priceSuffix: ",-",
-    per: "/ totaal",
+    per: "inclusief btw",
     features: [
-      "Analyse van patronen",
-      "Versterken wat goed gaat",
-      "Voorkomen van relatieproblemen",
+      "Je legt je vraag voor via het formulier",
+      "Binnen vijf werkdagen een antwoord",
+      "Je leest het op een eigen, beveiligde pagina",
     ],
-    cta: "Afspraak maken",
+    cta: "Leg je vraag voor",
+    href: "/online-relatieadvies",
     delay: "200",
   },
   {
@@ -87,7 +88,7 @@ export default function Tarieven() {
                 ))}
               </ul>
               <a
-                href="#contact"
+                href={plan.href ?? "#contact"}
                 className="block text-center px-6 py-3 rounded-full font-semibold transition-all duration-300 mt-auto btn-primary"
               >
                 {plan.cta}
