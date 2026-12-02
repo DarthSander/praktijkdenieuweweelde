@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Check } from "lucide-react";
 
 const plans = [
@@ -16,22 +17,6 @@ const plans = [
     ],
     cta: "Afspraak maken",
     delay: "100",
-  },
-  {
-    title: "Online relatieadvies",
-    subtitle: "E\u00e9n vraag, \u00e9\u00e9n uitgewerkt antwoord",
-    sessions: "Zonder dat je een traject ingaat",
-    price: 95,
-    priceSuffix: ",-",
-    per: "inclusief btw",
-    features: [
-      "Je legt je vraag voor via het formulier",
-      "Binnen vijf werkdagen een antwoord",
-      "Je leest het op een eigen, beveiligde pagina",
-    ],
-    cta: "Leg je vraag voor",
-    href: "/online-relatieadvies",
-    delay: "200",
   },
   {
     title: "Individuele relatietherapie",
@@ -60,7 +45,7 @@ export default function Tarieven() {
             Tarieven
           </h2>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mt-12">
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
           {plans.map((plan) => (
             <div
               key={plan.title}
@@ -95,13 +80,31 @@ export default function Tarieven() {
                 ))}
               </ul>
               <a
-                href={plan.href ?? "#contact"}
+                href="#contact"
                 className="block text-center px-6 py-3 rounded-full font-semibold transition-all duration-300 mt-auto btn-primary"
               >
                 {plan.cta}
               </a>
             </div>
           ))}
+        </div>
+
+        <div className="max-w-4xl mx-auto mt-8 bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <div className="flex-1">
+            <h3 className="font-[family-name:var(--font-playfair)] text-lg text-[#6B6866] mb-1">
+              Liever eerst één vraag voorleggen?
+            </h3>
+            <p className="text-sm text-[#5E524F]">
+              Met online relatieadvies leg je één vraag voor en krijg je daar een uitgewerkt antwoord op,
+              zonder dat je een traject ingaat. € 95 inclusief btw.
+            </p>
+          </div>
+          <Link
+            href="/online-relatieadvies"
+            className="btn-secondary inline-block text-center px-6 py-3 font-semibold flex-shrink-0"
+          >
+            Lees hoe het werkt
+          </Link>
         </div>
 
         <p className="text-center text-sm text-[#5E524F] mt-8">
