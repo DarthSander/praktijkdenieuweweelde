@@ -192,7 +192,7 @@ export default function Page() {
                 },
                 {
                   title: "Jullie willen het voor zijn",
-                  text: "Er is geen crisis en toch merken jullie dat er onderhoud nodig is. De APK voor relaties is daarvoor bedoeld. Drie sessies waarin jullie bewust stilstaan bij een aantal specifieke aandachtspunten.",
+                  text: "Er is geen crisis en toch merken jullie dat er onderhoud nodig is. Ook daarvoor kun je bij me terecht. We spreken samen af hoeveel sessies daarbij passen.",
                 },
               ].map((item) => (
                 <div key={item.title} className="bg-[#F5F0EB] rounded-2xl p-6 md:p-7 card-hover">
