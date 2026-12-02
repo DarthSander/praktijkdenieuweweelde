@@ -92,11 +92,11 @@ export default function Tarieven() {
         <div className="max-w-4xl mx-auto mt-8 bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <div className="flex-1">
             <h3 className="font-[family-name:var(--font-playfair)] text-lg text-[#6B6866] mb-1">
-              Liever eerst één vraag voorleggen?
+              Geen behoefte aan begeleiding, wel een vraagstuk waar je hulp bij kunt gebruiken?
             </h3>
             <p className="text-sm text-[#5E524F]">
-              Met online relatieadvies leg je één vraag voor en krijg je daar een uitgewerkt antwoord op,
-              zonder dat je een traject ingaat. € 95 inclusief btw.
+              Dan kun je je vraag voorleggen. Je krijgt er een uitgewerkt antwoord op, zonder dat je een traject
+              ingaat. € 95 inclusief btw.
             </p>
           </div>
           <Link
