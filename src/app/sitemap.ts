@@ -38,6 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/online-relatieadvies`,
+      lastModified: latestPostDate,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/privacyverklaring`,
       lastModified: LEGAL_LAST_UPDATED,
       changeFrequency: "yearly",
