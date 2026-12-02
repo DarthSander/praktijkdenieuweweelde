@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   description:
     "Leg je vraag over je relatie voor aan een IBCT-relatietherapeut. Je krijgt binnen vijf werkdagen een uitgewerkt antwoord. € 95 inclusief btw.",
   alternates: { canonical: "https://www.praktijkdenieuweweelde.nl/online-relatieadvies" },
-  robots: { index: true, follow: true },
+  // Tijdelijk uit de index terwijl de betaling nog niet is doorgeklikt.
+  // Terugzetten op index: true zodra de test is geslaagd.
+  robots: { index: false, follow: false },
 };
 
 const dienst = {
