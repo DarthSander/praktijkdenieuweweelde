@@ -50,7 +50,7 @@ const PRACTICE_INFO = `
 ## Tarieven (vanaf 1 oktober 2026, exclusief btw)
 - IBCT-sessie: € 155 (75 min, aan huis, inclusief reiskosten binnen werkgebied)
 - Individuele relatietherapie: € 125 (60 min)
-- APK voor Relaties (preventief, 3 sessies van 60 min, inclusief 75 min voorbereiding): € 495
+- Online relatieadvies: € 95 inclusief btw (één voorgelegde vraag, schriftelijk antwoord binnen vijf werkdagen)
 - Voor cliënten die reeds in behandeling zijn, blijven de oude tarieven van kracht
 
 ## Werkwijze

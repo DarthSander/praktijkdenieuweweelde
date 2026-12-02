@@ -134,10 +134,7 @@ export default function Page() {
           van reageren
         </li>
         <li>stress of overbelasting bij een van jullie, die invloed heeft op de relatie</li>
-        <li>
-          een wens om patronen te doorbreken of preventief te werken, bijvoorbeeld in een{" "}
-          <Link href="/#tarieven">APK voor relaties</Link>
-        </li>
+        <li>een wens om patronen te doorbreken of preventief te werken</li>
       </ul>
       <p>
         IBCT is niet passend wanneer er sprake is van structureel geweld, onbehandelde

@@ -34,7 +34,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat kost relatietherapie in Tilburg bij jou?",
-    a: "Een IBCT-sessie van 75 minuten kost €155 exclusief btw, inclusief reiskosten binnen het werkgebied. Voor koppels die preventief willen werken bied ik een APK voor relaties aan: drie sessies van 60 minuten inclusief 75 minuten voorbereiding voor €495. Deze tarieven en de sessieduur van 75 minuten gelden vanaf 1 oktober 2026. Voor cliënten die reeds in behandeling zijn, blijven de oude tarieven van kracht.",
+    a: "Een IBCT-sessie van 75 minuten kost €155 exclusief btw, inclusief reiskosten binnen het werkgebied. Deze tarieven en de sessieduur van 75 minuten gelden vanaf 1 oktober 2026. Voor cliënten die reeds in behandeling zijn, blijven de oude tarieven van kracht.",
   },
   {
     q: "Hoe snel kunnen wij starten?",
@@ -192,7 +192,7 @@ export default function Page() {
                 },
                 {
                   title: "Jullie willen het voor zijn",
-                  text: "Er is geen crisis en toch merken jullie dat er onderhoud nodig is. De APK voor relaties is daarvoor bedoeld. Drie sessies waarin jullie bewust stilstaan bij een aantal specifieke aandachtspunten.",
+                  text: "Er is geen crisis en toch merken jullie dat er onderhoud nodig is. Ook daarvoor kun je bij me terecht. We spreken samen af hoeveel sessies daarbij passen.",
                 },
               ].map((item) => (
                 <div key={item.title} className="bg-[#F5F0EB] rounded-2xl p-6 md:p-7 card-hover">

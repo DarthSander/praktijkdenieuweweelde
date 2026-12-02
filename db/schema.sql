@@ -240,3 +240,37 @@ join lateral (
   limit 1
 ) gekozen on gekozen.contact_ms > 0
 on conflict (visit_id, kind) do nothing;
+
+-- ---------- Online relatieadvies ----------
+
+-- Eén rij per aanvraag. De vraag staat hier pas vast nadat er betaald is;
+-- daarvoor heeft de rij status 'wacht_op_betaling'.
+--   wacht_op_betaling  formulier ingevuld, betaling nog niet rond
+--   betaald            betaald, wacht op het advies
+--   verstuurd          advies geschreven en de link verstuurd
+--   terugbetaald       niet passend, bedrag teruggestort
+-- De token naar de leespagina wordt net als bij de intake alleen als hash
+-- bewaard; de ruwe token zit uitsluitend in de link in de e-mail.
+create table if not exists advies_aanvragen (
+  id                uuid primary key,
+  created_at        timestamptz not null default now(),
+  status            text not null default 'wacht_op_betaling'
+                    check (status in ('wacht_op_betaling','betaald','verstuurd','terugbetaald')),
+  naam              text not null,
+  email             text not null,
+  situatie          text not null,
+  hoelang           text,
+  geprobeerd        text,
+  vraag             text not null,
+  herroeping_akkoord boolean not null default false,
+  bedrag_cent       integer not null,
+  mollie_id         text unique,
+  betaald_at        timestamptz,
+  advies            text,
+  verstuurd_at      timestamptz,
+  token_hash        text,
+  token_expires_at  timestamptz
+);
+
+create index if not exists advies_created_idx on advies_aanvragen(created_at desc);
+create index if not exists advies_status_idx  on advies_aanvragen(status, created_at desc);

@@ -201,11 +201,11 @@ const jsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "APK voor Relaties",
+          name: "Online relatieadvies",
           description:
-            "Preventieve relatie-check-up (3 sessies van 60 minuten, inclusief 75 minuten voorbereiding).",
+            "E\u00e9nmalig schriftelijk advies op \u00e9\u00e9n voorgelegde vraag, binnen vijf werkdagen.",
         },
-        price: "495",
+        price: "95",
         priceCurrency: "EUR",
       },
     ],

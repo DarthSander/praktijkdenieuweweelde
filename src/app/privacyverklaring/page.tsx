@@ -190,15 +190,37 @@ export default function Privacyverklaring() {
               </p>
             </section>
 
+            <section>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">10. Online relatieadvies</h2>
+              <p className="text-sm">
+                Vraag je online advies aan, dan verwerk ik je naam, je e-mailadres en wat je in het formulier schrijft.
+                Dat heb ik nodig om je vraag te kunnen beantwoorden. De grondslag is de uitvoering van onze
+                overeenkomst.
+              </p>
+              <p className="mt-3 text-sm">
+                Je vraag en mijn antwoord bewaar ik twaalf maanden en verwijder ik daarna. De gegevens die ik voor mijn
+                boekhouding nodig heb, zoals je naam en het bedrag, bewaar ik zeven jaar omdat de belastingdienst dat
+                voorschrijft.
+              </p>
+              <p className="mt-3 text-sm">
+                De betaling loopt via Mollie. Zij zien je naam en het bedrag. Wat je in het formulier hebt geschreven
+                komt daar niet terecht en blijft bij mij.
+              </p>
+              <p className="mt-3 text-sm">
+                Je advies staat niet in een e-mail maar op een pagina op deze site, die je opent met een persoonlijke
+                link. Die link werkt dertig dagen en daarna niet meer.
+              </p>
+            </section>
+
             <section id="cookies">
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">10. Cookies</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">11. Cookies</h2>
               <p className="text-sm">
                 Deze website maakt alleen gebruik van functionele cookies die noodzakelijk zijn voor een goede werking van de site. Er worden geen tracking- of marketingcookies geplaatst. Je cookievoorkeuren worden lokaal in je browser opgeslagen en kun je opnieuw instellen via de cookie-instellingen onderaan deze pagina.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">11. Wijzigingen</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">12. Wijzigingen</h2>
               <p className="text-sm">
                 Deze privacyverklaring kan worden aangepast. De meest actuele versie is altijd te vinden op deze pagina. Bij wezenlijke wijzigingen zal ik je hierover informeren.
               </p>
