@@ -30,7 +30,7 @@ export default function AlgemeneVoorwaarden() {
           <h1 className="text-3xl md:text-4xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-2">
             Algemene Voorwaarden
           </h1>
-          <p className="text-[#B0ADAB] text-sm mb-12">Laatst bijgewerkt: 17 november 2026</p>
+          <p className="text-[#B0ADAB] text-sm mb-12">Laatst bijgewerkt: 2 december 2026</p>
 
           <div className="prose prose-sm max-w-none text-[#5E524F] space-y-10">
 
@@ -129,7 +129,38 @@ export default function AlgemeneVoorwaarden() {
             </section>
 
             <section>
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">7. Aansprakelijkheid</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">7. Online relatieadvies</h2>
+              <p className="text-sm">
+                Online relatieadvies is een losse dienst. Je legt één vraag voor via het formulier op de website en
+                krijgt daar één uitgewerkt antwoord op. Het is geen traject en geen therapie.
+              </p>
+              <p className="mt-3 text-sm">
+                Je betaalt vooraf via de website. Het bedrag staat op de pagina vermeld inclusief btw. De termijn van
+                vijf werkdagen gaat in op de eerste werkdag na je betaling.
+              </p>
+              <p className="mt-3 text-sm">
+                Je krijgt een bericht zodra het advies klaarstaat, met een persoonlijke link. Die link werkt dertig
+                dagen. Lukt het je niet om hem binnen die tijd te openen, stuur me dan een bericht, dan zet ik hem
+                opnieuw klaar.
+              </p>
+              <p className="mt-3 text-sm">
+                Bij het invullen van het formulier geef je aan dat ik direct mag beginnen en dat je je herroepingsrecht
+                verliest zodra het advies geleverd is. Zonder die instemming kan ik niet starten.
+              </p>
+              <p className="mt-3 text-sm">
+                Ik schrijf op basis van wat jij opschrijft. Ik hoor je partner niet en ik kan niet doorvragen. Ik stel
+                geen diagnose en ik spreek me niet uit over wie gelijk heeft.
+              </p>
+              <div className="mt-4 bg-[#EDE6DD] rounded-xl p-4 text-sm">
+                <p>
+                  Past je vraag niet bij deze vorm, bijvoorbeeld omdat er sprake is van onveiligheid of omdat de
+                  situatie om gesprekken vraagt, dan laat ik dat weten en betaal ik je het volledige bedrag terug.
+                </p>
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">8. Aansprakelijkheid</h2>
               <ul className="list-disc list-inside space-y-2 text-sm">
                 <li>De therapeut is niet aansprakelijk voor keuzes, acties of beslissingen die cliënten nemen als gevolg van de sessies.</li>
                 <li>Cliënten blijven te allen tijde zelf verantwoordelijk voor hun eigen welzijn en beslissingen.</li>
@@ -138,7 +169,7 @@ export default function AlgemeneVoorwaarden() {
             </section>
 
             <section>
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">8. Privacy &amp; vertrouwelijkheid</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">9. Privacy &amp; vertrouwelijkheid</h2>
               <p className="text-sm">
                 De therapeut handelt conform de Algemene Verordening Gegevensbescherming (AVG) en heeft een professionele geheimhoudingsplicht. Gegevens van cliënten worden zorgvuldig bewaard en niet zonder uitdrukkelijke toestemming gedeeld met derden, tenzij wettelijk verplicht.
               </p>
@@ -149,7 +180,7 @@ export default function AlgemeneVoorwaarden() {
             </section>
 
             <section>
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">9. Klachtenregeling (Wkkgz)</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">10. Klachtenregeling (Wkkgz)</h2>
               <p className="text-sm mb-4">
                 Heb je een klacht? Ik bespreek deze graag direct met je. Als je er samen niet uitkomt, kun je terecht bij een onafhankelijke instantie.
               </p>
@@ -174,14 +205,14 @@ export default function AlgemeneVoorwaarden() {
             </section>
 
             <section>
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">10. Overmacht</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">11. Overmacht</h2>
               <p className="text-sm">
                 Indien de therapeut door overmacht – zoals ziekte, een persoonlijke noodsituatie of andere omstandigheden buiten haar wil – een afspraak moet annuleren, wordt de cliënt zo spoedig mogelijk geïnformeerd en wordt de sessie opnieuw ingepland. In dergelijke gevallen is de therapeut niet gehouden tot schadevergoeding.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">11. Toepasselijk recht</h2>
+              <h2 className="text-xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">12. Toepasselijk recht</h2>
               <p className="text-sm">
                 Op deze algemene voorwaarden is Nederlands recht van toepassing. Geschillen die niet via de klachtenregeling worden opgelost, worden voorgelegd aan de bevoegde rechter in het arrondissement Zeeland-West-Brabant (rechtbank te Breda).
               </p>
