@@ -3,6 +3,11 @@ import { getSql } from "@/lib/db";
 import { leesBetaling } from "@/lib/mollie";
 import { sendNotificationEmail } from "@/lib/email";
 
+// Waar de melding heen gaat. Zonder dit stuurt Web3Forms naar het adres van
+// het account, en dat is niet de mailbox van de praktijk.
+const ONTVANGER =
+  process.env.EVA_EMAIL || process.env.MAIL_TO || "Info@praktijkdenieuweweelde.nl";
+
 /**
  * Vraagt bij Mollie na of deze betaling rond is en zet de aanvraag dan op
  * 'betaald'. Pas daarna is hij zichtbaar als werk. Twee keer aanroepen kan
@@ -27,6 +32,7 @@ export async function markeerBetaald(mollieId: string): Promise<"betaald" | "gen
   const aanvraag = rijen[0];
   try {
     await sendNotificationEmail({
+      toEmail: ONTVANGER,
       subject: "Nieuwe aanvraag online relatieadvies",
       body: `Van ${aanvraag.naam}.\n\nVraag: ${aanvraag.vraag}\n\nJe vindt de hele aanvraag in je beheergedeelte.`,
     });

@@ -180,3 +180,61 @@ export async function sendIntakeSubmittedNotice(args: {
     text: `Er is een nieuw intakeformulier ingevuld.\nNaam: ${args.name ?? "(onbekend)"}\nE-mail: ${args.email ?? "(onbekend)"}\n\nBekijk de inzending in de admin onder Intake.`,
   });
 }
+
+/** Laat de klant weten dat het online relatieadvies klaarstaat. */
+export async function sendAdviesKlaar(args: {
+  toEmail: string;
+  name?: string | null;
+  link: string;
+  dagen: number;
+}): Promise<void> {
+  const aanhef = args.name ? `Hoi ${escapeHtml(args.name)},` : "Hoi,";
+  const veiligeLink = escapeHtml(args.link);
+
+  // Bewust zonder de inhoud van het advies: een mailbox kan meegelezen worden.
+  const html = `<!doctype html>
+<html lang="nl"><body style="margin:0;padding:0;background:#F5F0EB;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0EB;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:32px;">
+        <tr><td style="font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#6B6866;padding-bottom:16px;">
+          Je advies staat klaar
+        </td></tr>
+        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-bottom:16px;">
+          ${aanhef}
+        </td></tr>
+        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-bottom:24px;">
+          Ik heb naar je vraag gekeken. Je leest mijn antwoord via de knop hieronder. Die link is van jou alleen en werkt ${args.dagen} dagen.
+        </td></tr>
+        <tr><td style="padding-bottom:24px;">
+          <a href="${veiligeLink}" style="display:inline-block;background:#946B66;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:12px 22px 12px 22px;">Naar je advies</a>
+        </td></tr>
+        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#8A7F7C;">
+          Werkt de knop niet, kopieer dan deze link:<br>${veiligeLink}
+        </td></tr>
+        <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;padding-top:24px;">
+          Hartelijke groet,<br>Eva Mulder<br>Relatiepraktijk de Nieuwe Weelde
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+
+  const text = `${args.name ? `Hoi ${args.name},` : "Hoi,"}
+
+Ik heb naar je vraag gekeken. Je leest mijn antwoord via onderstaande link. Die link is van jou alleen en werkt ${args.dagen} dagen.
+
+${args.link}
+
+Hartelijke groet,
+Eva Mulder
+Relatiepraktijk de Nieuwe Weelde`;
+
+  await getTransport().sendMail({
+    from: getFrom(),
+    to: args.toEmail,
+    subject: "Je advies staat klaar — Relatiepraktijk de Nieuwe Weelde",
+    html,
+    text,
+  });
+}

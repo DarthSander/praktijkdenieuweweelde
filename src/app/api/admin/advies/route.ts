@@ -2,7 +2,7 @@
 import type { NextRequest } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { getSql } from "@/lib/db";
-import { sendNotificationEmail } from "@/lib/email";
+import { sendAdviesKlaar } from "@/lib/intake-mail";
 import { LINK_DAGEN, hashToken, maakToken } from "@/lib/advies";
 
 export const runtime = "nodejs";
@@ -61,15 +61,7 @@ export async function POST(req: NextRequest) {
   const { naam, email } = rijen[0];
   const link = `${basis(req)}/advies/${ruw}`;
   try {
-    await sendNotificationEmail({
-      toEmail: email,
-      subject: "Je advies staat klaar",
-      body:
-        `Hoi ${naam},\n\n` +
-        `Ik heb naar je vraag gekeken. Je leest mijn antwoord via onderstaande link. ` +
-        `Die link is van jou alleen en werkt ${LINK_DAGEN} dagen.\n\n${link}\n\n` +
-        `Hartelijke groet,\nEva Mulder\nRelatiepraktijk de Nieuwe Weelde`,
-    });
+    await sendAdviesKlaar({ toEmail: email, name: naam, link, dagen: LINK_DAGEN });
   } catch (err) {
     console.error("Mail met de adviesLink mislukt", err);
     return Response.json({ error: "Het advies is bewaard, maar de mail ging niet weg.", link }, { status: 502 });
