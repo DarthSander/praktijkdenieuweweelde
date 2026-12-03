@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getSql } from "@/lib/db";
 import { markeerBetaald } from "@/lib/advies-server";
-import { WERKDAGEN } from "@/lib/advies";
+import { WERKDAGEN_WOORD } from "@/lib/advies";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false } };
@@ -52,7 +52,7 @@ export default async function Bedankt({
           </h1>
           {gelukt ? (
             <p className="text-lg text-[#5E524F] leading-relaxed">
-              Dank je wel. Ik heb je vraag ontvangen en ga ermee aan de slag. Binnen {WERKDAGEN} werkdagen krijg je een
+              Dank je wel. Ik heb je vraag ontvangen en ga ermee aan de slag. Binnen {WERKDAGEN_WOORD} werkdagen krijg je een
               bericht op het adres dat je opgaf, met een persoonlijke link naar je advies.
             </p>
           ) : (

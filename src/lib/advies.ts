@@ -8,6 +8,8 @@ export const BEDRAG_CENT = 9500;
 
 /** Hoeveel werkdagen de klant op het advies wacht. Staat ook op de pagina. */
 export const WERKDAGEN = 5;
+/** Getallen tot twaalf worden in de lopende tekst voluit geschreven. */
+export const WERKDAGEN_WOORD = "vijf";
 
 /** Hoe lang de leeslink werkt. */
 export const LINK_DAGEN = 30;
