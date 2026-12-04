@@ -62,7 +62,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Kan een sessie ook 's avonds?",
-    a: "Avondsessies zijn mogelijk, maar daar zijn vaak wachttijden voor. Informeer even bij mij wat er mogelijk is.",
+    a: "Avondsessies zijn mogelijk, maar daar zijn vaak wachttijden voor. Informeer even bij mij naar de beschikbare dagen en tijdstippen.",
   },
   {
     q: "Hoe zit het met privacy?",
