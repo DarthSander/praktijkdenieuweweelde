@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { getSql } from "@/lib/db";
-import { maakBetaling } from "@/lib/mollie";
+import { isTestsleutel, maakBetaling } from "@/lib/mollie";
 import { BEDRAG_CENT, MAX, bedragVoorMollie, veld } from "@/lib/advies";
 
 export const runtime = "nodejs";
@@ -29,6 +29,14 @@ export async function POST(req: NextRequest) {
 
   // Een veld dat alleen een robot invult.
   if (veld(body.bedrijfsnaam2, 100)) return Response.json({ ok: true });
+
+  // Met een testsleutel komt er geen geld binnen, dus nemen we niets aan.
+  if (isTestsleutel()) {
+    return Response.json(
+      { error: "Het formulier staat even uit. Stuur je vraag via het contactformulier." },
+      { status: 503 }
+    );
+  }
 
   const naam = veld(body.naam, MAX.naam);
   const email = veld(body.email, MAX.email);

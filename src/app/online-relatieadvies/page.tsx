@@ -8,6 +8,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-schema";
 import AdviesForm from "./AdviesForm";
 import { WERKDAGEN_WOORD, bedragInEuro } from "@/lib/advies";
+import { isTestsleutel } from "@/lib/mollie";
 
 const BEELD = "/pampas-breeze.jpg";
 const BEELD_ALT = "Pampasgras tegen een blauwe lucht";
@@ -204,7 +205,20 @@ export default function OnlineRelatieadvies() {
               Je vraag voorleggen
             </h2>
             <div data-aos="fade-up" data-aos-delay="100">
-              <AdviesForm />
+              {isTestsleutel() ? (
+                <div className="bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-8">
+                  <p className="text-[#5E524F] leading-relaxed">
+                    Dit formulier staat even uit, omdat de betaling nog niet helemaal klaar is. Wil je je vraag toch
+                    voorleggen, stuur dan een bericht via{" "}
+                    <a href="/#contact" className="text-[#946B66] underline underline-offset-2">
+                      het contactformulier
+                    </a>
+                    .
+                  </p>
+                </div>
+              ) : (
+                <AdviesForm />
+              )}
             </div>
           </div>
         </section>
