@@ -95,8 +95,9 @@ export default function OnlineRelatieadvies() {
           subtitle={INTRO}
           image={BEELD}
           imageAlt={BEELD_ALT}
-          ctaLabel="Je vraag voorleggen"
+          ctaLabel="Deel je vraagstuk"
           ctaHref="#formulier"
+          ctaPrimair
         />
 
         {/* De drie feiten */}
