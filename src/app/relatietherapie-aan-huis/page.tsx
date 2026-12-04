@@ -61,8 +61,8 @@ const faqs: FAQItem[] = [
     a: "Dan reserveer ik een externe praktijklocatie nabij het centraal station voor onze afspraken. Dat kost jullie niets extra. Zo'n ruimte reserveer ik per tijdsblok, dus de sessie begint en eindigt op de afgesproken tijd.",
   },
   {
-    q: "Kan een sessie ook 's avonds of in het weekend?",
-    a: "Een enkele keer. Avond- en weekendafspraken zijn uitzondering en geen regel. Stuur een bericht, dan laat ik weten wat er mogelijk is.",
+    q: "Kan een sessie ook 's avonds?",
+    a: "Avondsessies zijn mogelijk, maar daar zijn vaak wachttijden voor. Informeer even bij mij wat er mogelijk is.",
   },
   {
     q: "Hoe zit het met privacy?",
