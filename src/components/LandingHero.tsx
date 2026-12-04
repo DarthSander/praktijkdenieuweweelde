@@ -9,6 +9,9 @@ type Props = {
   image: string;
   imageAlt: string;
   anchorId?: string;
+  /** Tekst en bestemming van de eerste knop. Standaard het intakegesprek. */
+  ctaLabel?: string;
+  ctaHref?: string;
 };
 
 export default function LandingHero({
@@ -18,6 +21,8 @@ export default function LandingHero({
   image,
   imageAlt,
   anchorId = "inhoud",
+  ctaLabel = "Plan een intakegesprek",
+  ctaHref = "/#contact",
 }: Props) {
   return (
     <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
@@ -46,10 +51,10 @@ export default function LandingHero({
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
-            href="/#contact"
+            href={ctaHref}
             className="btn-secondary inline-block px-8 py-4 rounded-full text-base font-semibold"
           >
-            Plan een intakegesprek
+            {ctaLabel}
           </Link>
           <Link
             href={`#${anchorId}`}

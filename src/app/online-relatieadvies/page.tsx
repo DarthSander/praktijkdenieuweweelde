@@ -3,8 +3,17 @@ import { Clock, FileText, MessageSquare } from "lucide-react";
 import AOSProvider from "@/components/AOSProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LandingHero from "@/components/LandingHero";
+import RelatedLinks from "@/components/RelatedLinks";
+import { breadcrumbJsonLd } from "@/lib/breadcrumb-schema";
 import AdviesForm from "./AdviesForm";
 import { WERKDAGEN_WOORD, bedragInEuro } from "@/lib/advies";
+
+const BEELD = "/pampas-breeze.jpg";
+const BEELD_ALT = "Pampasgras tegen een blauwe lucht";
+
+const INTRO =
+  "Sommige mensen zitten met één vraag over hun relatie en willen daar geen heel traject voor beginnen. Ze willen weten hoe iemand die ermee werkt ernaar kijkt. Die vraag kun je me voorleggen. Je schrijft op wat er speelt en waar je niet uitkomt, en ik schrijf daar een antwoord op.";
 
 // Bewust zonder plaatsnaam: deze dienst is niet aan Tilburg gebonden en moet
 // in heel Nederland en Vlaanderen gevonden kunnen worden.
@@ -13,6 +22,14 @@ export const metadata: Metadata = {
   description:
     "Leg je vraag over je relatie voor aan een IBCT-relatietherapeut. Je krijgt binnen vijf werkdagen een uitgewerkt antwoord. € 95 inclusief btw.",
   alternates: { canonical: "https://www.praktijkdenieuweweelde.nl/online-relatieadvies" },
+  openGraph: {
+    title: "Online relatieadvies | Eén vraag, één uitgewerkt antwoord",
+    description:
+      "Leg je vraag over je relatie voor aan een IBCT-relatietherapeut. Je krijgt binnen vijf werkdagen een uitgewerkt antwoord. € 95 inclusief btw.",
+    url: "https://www.praktijkdenieuweweelde.nl/online-relatieadvies",
+    type: "website",
+    images: [{ url: BEELD, alt: BEELD_ALT }],
+  },
   robots: { index: true, follow: true },
 };
 
@@ -56,40 +73,49 @@ const stappen = [
 export default function OnlineRelatieadvies() {
   return (
     <AOSProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", item: "https://www.praktijkdenieuweweelde.nl" },
+              {
+                name: "Online relatieadvies",
+                item: "https://www.praktijkdenieuweweelde.nl/online-relatieadvies",
+              },
+            ])
+          ),
+        }}
+      />
       <Navbar />
-      <main>
-        {/* Kop */}
-        <section className="bg-[#F5F0EB] pt-36 pb-16 md:pt-44 md:pb-24">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
-            <h1 className="text-4xl md:text-5xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-6">
-              Online relatieadvies
-            </h1>
-            <p className="text-lg text-[#5E524F] leading-relaxed">
-              Sommige mensen zitten met één vraag over hun relatie en willen daar geen heel traject voor beginnen. Ze
-              willen weten hoe iemand die ermee werkt ernaar kijkt. Die vraag kun je me voorleggen. Je schrijft op wat
-              er speelt en waar je niet uitkomt, en ik schrijf daar een antwoord op.
-            </p>
+      <main className="bg-[#F5F0EB]">
+        <LandingHero
+          kicker="Eén vraag, één uitgewerkt antwoord"
+          h1="Online relatieadvies"
+          subtitle={INTRO}
+          image={BEELD}
+          imageAlt={BEELD_ALT}
+          ctaLabel="Je vraag voorleggen"
+          ctaHref="#formulier"
+        />
 
-            <ul className="mt-10 flex flex-wrap justify-center gap-3">
-              {feiten.map((f) => (
-                <li
-                  key={f.tekst}
-                  className="flex items-center gap-2.5 bg-white border border-[#946B66]/15 rounded-full pl-4 pr-5 py-2.5 text-sm text-[#5E524F]"
-                >
-                  <f.icon className="w-4 h-4 text-[#C4A4A0] flex-shrink-0" />
-                  {f.tekst}
-                </li>
-              ))}
-            </ul>
-
-            <a href="#formulier" className="btn-primary inline-block mt-10 px-8 py-4 font-semibold">
-              Je vraag voorleggen
-            </a>
-          </div>
+        {/* De drie feiten */}
+        <section className="bg-white pt-10 pb-2">
+          <ul className="max-w-3xl mx-auto px-4 flex flex-wrap justify-center gap-3" data-aos="fade-up">
+            {feiten.map((f) => (
+              <li
+                key={f.tekst}
+                className="flex items-center gap-2.5 bg-[#F5F0EB] border border-[#946B66]/15 rounded-full pl-4 pr-5 py-2.5 text-sm text-[#5E524F]"
+              >
+                <f.icon className="w-4 h-4 text-[#C4A4A0] flex-shrink-0" />
+                {f.tekst}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Voor wie */}
-        <section className="section-padding bg-white">
+        <section id="inhoud" className="section-padding bg-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
             <div data-aos="fade-right">
               <h2 className={`${h2} mb-5`}>Voor wie dit past</h2>
@@ -181,6 +207,13 @@ export default function OnlineRelatieadvies() {
             </div>
           </div>
         </section>
+        <RelatedLinks
+          heading="Lees verder"
+          intro="Waar ik aan huis kom, hoe IBCT werkt en wat jullie kunnen verwachten."
+          landings={["relatietherapie-aan-huis", "ibct-relatietherapie"]}
+          posts={["wanneer-is-relatietherapie-zinvol", "relatiecoach-of-relatietherapeut"]}
+          background="white"
+        />
       </main>
       <Footer />
       <script
