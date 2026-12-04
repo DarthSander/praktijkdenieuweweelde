@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getSql } from "@/lib/db";
-import { hashToken } from "@/lib/advies";
+import { hashToken, LINK_DAGEN } from "@/lib/advies";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false } };
@@ -75,14 +75,8 @@ export default async function AdviesLezen({ params }: { params: Promise<{ token:
           </article>
 
           <div className="mt-12 pt-6 border-t border-[#D4B5B1] text-sm text-[#5E524F]/80 space-y-2">
-            <p>
-              Dit advies is geschreven op basis van wat jij hebt opgeschreven. Je partner kwam niet aan het woord en ik
-              kon niet doorvragen.
-            </p>
-            <p>
-              Wil je verder praten, dan kun je een afspraak maken via{" "}
-              <Link href="/#contact" className="text-[#946B66] underline underline-offset-2">het contactformulier</Link>.
-            </p>
+            <p>Deze pagina blijft {LINK_DAGEN} dagen staan, dus je kunt er later nog eens op teruglezen.</p>
+            <p>Info@praktijkdenieuweweelde.nl</p>
           </div>
         </div>
       </main>
