@@ -45,9 +45,9 @@ export default function Page() {
         In IBCT werken we met patronen die zich meestal niet in een spreekkamer afspelen, maar in de dagelijkse ruimtes van jullie huis. Thuis oefenen betekent oefenen in de omgeving waar het er echt toe doet. Dat helpt om nieuw gedrag beter vast te houden en toe te passen op de momenten die ertoe doen.
       </p>
 
-      <h2>4. Flexibiliteit in tijd</h2>
+      <h2>4. Minder om heen te regelen</h2>
       <p>
-        Aan huis werken maakt avond- en ochtendsessies mogelijk. Voor koppels met drukke banen, jonge kinderen of mantelzorgtaken kan dat het verschil maken tussen wel of niet starten.
+        Aan huis werken scheelt reistijd en oppas. Voor koppels met drukke banen, jonge kinderen of mantelzorgtaken kan dat het verschil maken tussen wel of niet starten.
       </p>
 
       <h2>5. Jullie bepalen de setting</h2>

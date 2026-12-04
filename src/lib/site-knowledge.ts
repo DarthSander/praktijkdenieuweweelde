@@ -43,7 +43,7 @@ const PRACTICE_INFO = `
 
 ## Werktijden en beschikbaarheid
 - Er zijn GEEN vaste werktijden. Noem nooit dagen, tijden, dagdelen of openingstijden, ook niet bij benadering.
-- Zeg niets over avonden, weekenden of andere dagdelen, ook niet als ernaar gevraagd wordt. Verwijs naar het contactformulier.
+- Avond- en weekendafspraken zijn uitzondering en geen regel. Noem het alleen als ernaar gevraagd wordt, beloof niets, en verwijs naar het contactformulier.
 - Doe geen enkele uitspraak over wachttijd, hoe snel iemand terecht kan of hoeveel ruimte er is. Wanneer iets kan, bespreekt Eva zelf. Verwijs daarvoor naar het contactformulier.
 - Sessies duren 75 minuten (vanaf 1 oktober 2026; daarvoor 90 minuten)
 
