@@ -97,6 +97,7 @@ export default function OnlineRelatieadvies() {
           imageAlt={BEELD_ALT}
           ctaLabel="Je vraag voorleggen"
           ctaHref="#formulier"
+          ctaPrimair
         />
 
         {/* De drie feiten */}

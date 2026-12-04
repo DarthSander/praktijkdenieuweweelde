@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
 type Props = {
   kicker: string;
@@ -12,6 +12,8 @@ type Props = {
   /** Tekst en bestemming van de eerste knop. Standaard het intakegesprek. */
   ctaLabel?: string;
   ctaHref?: string;
+  /** De bruine knop van de homepage in plaats van de witte van de landingspagina's. */
+  ctaPrimair?: boolean;
 };
 
 export default function LandingHero({
@@ -23,6 +25,7 @@ export default function LandingHero({
   anchorId = "inhoud",
   ctaLabel = "Plan een intakegesprek",
   ctaHref = "/#contact",
+  ctaPrimair = false,
 }: Props) {
   return (
     <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
@@ -52,9 +55,14 @@ export default function LandingHero({
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
             href={ctaHref}
-            className="btn-secondary inline-block px-8 py-4 rounded-full text-base font-semibold"
+            className={
+              ctaPrimair
+                ? "btn-primary inline-flex items-center gap-3 px-8 py-4 text-base font-semibold"
+                : "btn-secondary inline-block px-8 py-4 rounded-full text-base font-semibold"
+            }
           >
             {ctaLabel}
+            {ctaPrimair && <ArrowRight className="w-5 h-5" />}
           </Link>
           <Link
             href={`#${anchorId}`}
