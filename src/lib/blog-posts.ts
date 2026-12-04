@@ -76,6 +76,7 @@ export const blogPosts: BlogPost[] = [
       "communicatieproblemen-in-een-relatie",
       "wanneer-is-relatietherapie-zinvol",
       "relatietherapie-of-scheiden",
+      "relatiecoach-of-relatietherapeut",
     ],
     relatedLandings: [
       "ibct-relatietherapie",
@@ -120,6 +121,7 @@ export const blogPosts: BlogPost[] = [
       "wanneer-is-relatietherapie-zinvol",
       "relatietherapie-na-vreemdgaan",
       "hoe-lang-duurt-relatietherapie",
+      "relatiecoach-of-relatietherapeut",
     ],
     relatedLandings: [
       "individuele-relatietherapie",
@@ -230,6 +232,7 @@ export const blogPosts: BlogPost[] = [
       "steeds-dezelfde-ruzie-in-je-relatie",
       "wanneer-is-relatietherapie-zinvol",
       "communicatieproblemen-in-een-relatie",
+      "relatiecoach-of-relatietherapeut",
     ],
     relatedLandings: [
       "relatietherapie-jonge-ouders",
