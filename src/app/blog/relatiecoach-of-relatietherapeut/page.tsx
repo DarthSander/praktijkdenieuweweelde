@@ -193,7 +193,7 @@ export default function Page() {
         onderzochte vormen van relatietherapie. Wat die methode inhoudt staat beschreven op de
         pagina over <Link href="/ibct-relatietherapie">IBCT relatietherapie</Link>, en hoe een
         traject bij jullie thuis verloopt lezen jullie op de pagina over{" "}
-        <Link href="/relatietherapie-tilburg">relatietherapie in Tilburg</Link>.
+        <Link href="/#tilburg">relatietherapie in Tilburg</Link>.
       </p>
       <p>
         Mijn opleiding volgde ik bij dr. Pieternel Dijkstra en drs. Aerjen Tamminga via Relatie

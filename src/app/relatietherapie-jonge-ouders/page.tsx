@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Baby, Moon, Users, Heart } from "lucide-react";
+import { Baby, Users, Heart } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LandingHero from "@/components/LandingHero";
@@ -36,7 +36,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "We hebben gewoon geen tijd voor therapie, kan dat wel?",
-    a: "Daarom kom ik bij jullie thuis, ook 's avonds. Veel jonge ouders kiezen voor een sessie in de avond, zodra de kleine slaapt. Geen oppas, geen reistijd. Eén sessie per twee weken is goed haalbaar, ook als jullie leven al vol zit.",
+    a: "Daarom kom ik bij jullie thuis. Geen oppas, geen reistijd. Eén sessie per twee weken is goed haalbaar, ook als jullie leven al vol zit.",
   },
   {
     q: "Mag ons kind er bij zijn als het nog heel klein is?",
@@ -228,11 +228,6 @@ export default function Page() {
                   icon: Baby,
                   title: "Aan huis, dus geen oppas",
                   text: "Ik kom bij jullie thuis. Als de kleine slaapt of rustig ligt, kunnen jullie gewoon beginnen.",
-                },
-                {
-                  icon: Moon,
-                  title: "Avondsessies",
-                  text: "Veel koppels kiezen voor een sessie in de avond. Na de avondroutine, als het in huis rustig is.",
                 },
                 {
                   icon: Users,

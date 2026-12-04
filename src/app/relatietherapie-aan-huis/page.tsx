@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Home,
-  Clock,
   Calendar,
   Heart,
   Users,
@@ -65,10 +64,6 @@ const faqs: FAQItem[] = [
     q: "Hoe zit het met privacy?",
     a: "Jullie privacy is gewaarborgd; gesprekken blijven vertrouwelijk en vallen onder beroepsgeheim. Er wordt niets gedeeld dat naar jullie herleidbaar is.",
   },
-  {
-    q: "Kan relatietherapie aan huis ook 's avonds en in de weekenden?",
-    a: "Ja, ik plan regelmatig avonden en weekenddagen in zodat therapie goed te combineren is met werk en gezin.",
-  },
 ];
 
 const voordelen = [
@@ -76,11 +71,6 @@ const voordelen = [
     icon: Home,
     title: "Vertrouwde setting",
     text: "Praten op de plek die jullie kennen en waar de relatie zich afspeelt.",
-  },
-  {
-    icon: Clock,
-    title: "Flexibele tijden",
-    text: "Avond- en weekendafspraken zijn mogelijk.",
   },
   {
     icon: Calendar,
@@ -271,8 +261,7 @@ export default function Page() {
               <p>
                 Ik werk aan huis in Tilburg en directe omgeving. Voor adressen in de regio is
                 een afspraak meestal mogelijk; stuur een bericht om te checken of jullie locatie
-                binnen het werkgebied valt. Sessies zijn ook in de avond en in het weekend te
-                plannen.
+                binnen het werkgebied valt.
               </p>
             </div>
           </div>

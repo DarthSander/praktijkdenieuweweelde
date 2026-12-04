@@ -34,7 +34,6 @@ export const blogPosts: BlogPost[] = [
       "communicatieproblemen-in-een-relatie",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "ibct-relatietherapie",
     ],
     category: "Praktische informatie",
@@ -57,7 +56,6 @@ export const blogPosts: BlogPost[] = [
       "hoe-lang-duurt-relatietherapie",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "ibct-relatietherapie",
     ],
     category: "Relatietherapie",
@@ -80,7 +78,6 @@ export const blogPosts: BlogPost[] = [
       "relatietherapie-of-scheiden",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "ibct-relatietherapie",
     ],
     category: "Specifieke thema's",
@@ -104,7 +101,6 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedLandings: [
       "relatietherapie-aan-huis",
-      "relatietherapie-tilburg",
     ],
     category: "Werkwijze",
   },
@@ -126,7 +122,6 @@ export const blogPosts: BlogPost[] = [
       "hoe-lang-duurt-relatietherapie",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "individuele-relatietherapie",
     ],
     category: "Relatietherapie",
@@ -149,7 +144,6 @@ export const blogPosts: BlogPost[] = [
       "wanneer-is-relatietherapie-zinvol",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "ibct-relatietherapie",
     ],
     category: "Praktische informatie",
@@ -173,7 +167,6 @@ export const blogPosts: BlogPost[] = [
     ],
     relatedLandings: [
       "ibct-relatietherapie",
-      "relatietherapie-tilburg",
     ],
     category: "IBCT",
   },
@@ -195,7 +188,6 @@ export const blogPosts: BlogPost[] = [
       "wanneer-is-relatietherapie-zinvol",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "ibct-relatietherapie",
     ],
     category: "Specifieke thema's",
@@ -218,7 +210,6 @@ export const blogPosts: BlogPost[] = [
       "wanneer-is-relatietherapie-zinvol",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "individuele-relatietherapie",
     ],
     category: "Specifieke thema's",
@@ -241,7 +232,6 @@ export const blogPosts: BlogPost[] = [
       "communicatieproblemen-in-een-relatie",
     ],
     relatedLandings: [
-      "relatietherapie-tilburg",
       "relatietherapie-jonge-ouders",
     ],
     category: "Specifieke thema's",

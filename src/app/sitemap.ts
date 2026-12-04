@@ -12,7 +12,6 @@ const SITE_LAUNCH_DATE = new Date("2026-04-20");
 
 // Core service pages rank higher than regional/niche variants.
 const LANDING_PRIORITY: Record<string, number> = {
-  "relatietherapie-tilburg": 0.9,
   "relatietherapie-aan-huis": 0.9,
   "ibct-relatietherapie": 0.9,
 };

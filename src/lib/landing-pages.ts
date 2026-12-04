@@ -17,30 +17,6 @@ export type LandingPage = {
 
 export const landingPages: LandingPage[] = [
   {
-    slug: "relatietherapie-tilburg",
-    title: "Relatietherapie in Tilburg",
-    metaTitle: "Relatietherapie Tilburg aan huis | Reeshof & omgeving",
-    description:
-      "Relatietherapie aan huis in Tilburg. Begeleiding in Reeshof, Berkel‑Enschot, Centrum en omliggende wijken. Voor koppels die vastlopen in patronen en weer verbinding willen.",
-    h1: "Relatietherapie in Tilburg, gewoon bij jullie thuis",
-    heroKicker: "IBCT relatietherapie in Tilburg",
-    heroSubtitle:
-      "Wetenschappelijk onderbouwde begeleiding voor koppels in Tilburg en omgeving. Ik kom bij jullie thuis, zodat jullie rustig en in een vertrouwde sfeer kunnen werken aan jullie relatie.",
-    image: "/pampas-water.jpg",
-    imageAlt: "Pampasgras bij kalm water, symbool voor rust en reflectie in Tilburg",
-    areaServed: "Tilburg",
-    relatedLandings: [
-      "relatietherapie-aan-huis",
-      "relatietherapie-berkel-enschot",
-      "ibct-relatietherapie",
-    ],
-    relatedPosts: [
-      "wanneer-is-relatietherapie-zinvol",
-      "relatiecoach-of-relatietherapeut",
-      "hoe-lang-duurt-relatietherapie",
-    ],
-  },
-  {
     slug: "relatietherapie-berkel-enschot",
     title: "Relatietherapie in Berkel-Enschot",
     metaTitle: "Relatietherapie Berkel‑Enschot Tilburg | Aan huis & vertrouwd",
@@ -54,7 +30,6 @@ export const landingPages: LandingPage[] = [
     imageAlt: "Weids landschap met pampasgras, symbool voor ruimte in Berkel-Enschot",
     areaServed: "Berkel-Enschot",
     relatedLandings: [
-      "relatietherapie-tilburg",
       "relatietherapie-aan-huis",
       "ibct-relatietherapie",
     ],
@@ -74,7 +49,6 @@ export const landingPages: LandingPage[] = [
     imageAlt: "Pampasgras voor weids landschap, symbool voor ruimte en wetenschap",
     areaServed: "Tilburg",
     relatedLandings: [
-      "relatietherapie-tilburg",
       "relatietherapie-aan-huis",
       "individuele-relatietherapie",
     ],
@@ -98,7 +72,6 @@ export const landingPages: LandingPage[] = [
     imageAlt: "Pampasgras in huiselijke sfeer, symbool voor therapie aan huis",
     areaServed: "Tilburg en omgeving",
     relatedLandings: [
-      "relatietherapie-tilburg",
       "relatietherapie-berkel-enschot",
     ],
     relatedPosts: ["relatietherapie-aan-huis", "hoe-lang-duurt-relatietherapie"],
@@ -117,7 +90,6 @@ export const landingPages: LandingPage[] = [
     imageAlt: "Warm pampasgras, symbool voor zachte herverbinding voor jonge ouders",
     areaServed: "Tilburg en omgeving",
     relatedLandings: [
-      "relatietherapie-tilburg",
       "relatietherapie-aan-huis",
       "ibct-relatietherapie",
     ],
@@ -137,7 +109,6 @@ export const landingPages: LandingPage[] = [
     imageAlt: "Pampasgras bij kalm water, symbool voor persoonlijke reflectie",
     areaServed: "Tilburg",
     relatedLandings: [
-      "relatietherapie-tilburg",
       "ibct-relatietherapie",
       "relatietherapie-aan-huis",
     ],
