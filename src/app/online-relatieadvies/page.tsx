@@ -67,7 +67,7 @@ const stappen = [
   "Je vult het formulier in en betaalt met iDEAL.",
   "Ik lees je vraag en schrijf een antwoord.",
   `Binnen ${WERKDAGEN_WOORD} werkdagen krijg je een bericht dat het klaarstaat.`,
-  "Je opent het met een persoonlijke link. Het advies staat op mijn site en niet in de mail zelf, zodat niemand het zomaar in je mailbox tegenkomt.",
+  "Je krijgt een persoonlijke link waarmee je je advies opent. Alleen jij hebt die link, en hij werkt dertig dagen. Het advies staat niet in de mail zelf, zodat niemand het zomaar in je mailbox tegenkomt.",
 ];
 
 export default function OnlineRelatieadvies() {
