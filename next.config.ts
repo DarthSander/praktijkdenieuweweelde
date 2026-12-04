@@ -26,10 +26,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        // De Reeshof-pagina is opgegaan in de Tilburg-pagina; die beschrijft
-        // nu het hele werkgebied, inclusief de wijken van de Reeshof.
+        // De Reeshof-pagina ging eerst op in de Tilburg-pagina. Die is op haar
+        // beurt opgegaan in de homepage, dus allebei wijzen ze daar nu heen.
+        // Een omleiding naar een omleiding kost Google een stap en levert niets.
         source: "/relatietherapie-reeshof",
-        destination: "/relatietherapie-tilburg",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        // De homepage en deze pagina streden om dezelfde zoekterm. De inhoud
+        // staat nu op de homepage, die het van de twee altijd won.
+        source: "/relatietherapie-tilburg",
+        destination: "/",
         permanent: true,
       },
     ];

@@ -25,7 +25,7 @@ export default function Navbar() {
   // belangrijkste bestemmingen van de site. Tarieven en Over mij blijven
   // verwijzingen naar de homepage, want die pagina's bestaan niet apart.
   const links = [
-    { label: "Relatietherapie Tilburg", href: "/relatietherapie-tilburg" },
+    { label: "Relatietherapie Tilburg", href: "/#tilburg" },
     { label: "Aan huis", href: "/relatietherapie-aan-huis" },
     { label: "IBCT", href: "/ibct-relatietherapie" },
     { label: "Tarieven", href: "/#tarieven" },

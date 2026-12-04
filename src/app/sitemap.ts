@@ -13,7 +13,6 @@ const ONLINE_ADVIES_LIVE = new Date("2026-12-03");
 
 // Core service pages rank higher than regional/niche variants.
 const LANDING_PRIORITY: Record<string, number> = {
-  "relatietherapie-tilburg": 0.9,
   "relatietherapie-aan-huis": 0.9,
   "ibct-relatietherapie": 0.9,
 };

@@ -27,19 +27,20 @@ Bronlocaties:
 - Landingspagina's: `src/lib/landing-pages.ts` (`metaTitle` + `description` per slug)
 - Blogoverzicht: `src/app/blog/page.tsx`
 
-De pagina `/relatietherapie-reeshof` is opgegaan in `/relatietherapie-tilburg` en
-verwijst daar permanent naartoe. De titel en meta van die pagina stonden hieronder
-als punt 5 en zijn op verzoek van de eigenaar verwijderd.
+De pagina `/relatietherapie-reeshof` ging eerst op in `/relatietherapie-tilburg`.
+Die pagina is op haar beurt opgegaan in de homepage: ze streden om dezelfde
+zoekterm en de homepage won die altijd. Beide adressen verwijzen nu permanent
+naar `/`. De teksten van de Tilburg-pagina staan woord voor woord op de
+homepage, in `src/components/InTilburg.tsx` en in het blok met veelgestelde
+vragen. De titel en meta van de Reeshof-pagina stonden hieronder als punt 5 en
+zijn op verzoek van de eigenaar verwijderd; die van de Tilburg-pagina stonden
+als punt 2 en vervallen met de pagina.
 
 De definitieve waarden zijn:
 
 1. **Homepage**
    - Titel: `Relatietherapie Tilburg | Aan huis met IBCT‑begeleiding`
    - Meta: `Wetenschappelijk onderbouwde relatietherapie bij jullie thuis in Tilburg. Eva Mulder biedt betrokken, professionele begeleiding voor koppels die rust, helderheid en verbinding zoeken.`
-
-2. **Relatietherapie Tilburg** (`/relatietherapie-tilburg`)
-   - Titel: `Relatietherapie Tilburg aan huis | Reeshof & omgeving`
-   - Meta: `Relatietherapie aan huis in Tilburg. Begeleiding in Reeshof, Berkel‑Enschot, Centrum en omliggende wijken. Voor koppels die vastlopen in patronen en weer verbinding willen.`
 
 3. **Relatietherapie aan huis** (`/relatietherapie-aan-huis`)
    - Titel: `Relatietherapie aan huis Tilburg | Rust & veiligheid thuis`

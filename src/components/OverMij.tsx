@@ -53,7 +53,7 @@ export default function OverMij() {
               <p>
                 Wil je weten hoe dat er in de praktijk uitziet? Op de pagina over{" "}
                 <Link
-                  href="/relatietherapie-tilburg"
+                  href="/#tilburg"
                   className="text-[#946B66] underline underline-offset-2 hover:text-[#6B6866] transition"
                 >
                   relatietherapie in Tilburg

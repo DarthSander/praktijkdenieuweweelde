@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Home, Clock, Calendar } from "lucide-react";
+import { Home, Clock } from "lucide-react";
 
 const features = [
   {
@@ -13,11 +13,6 @@ const features = [
     icon: Clock,
     title: "Duur van begeleiding",
     text: "Een traject bestaat gemiddeld uit ongeveer 10 sessies, exclusief het intakegesprek. Dit is een richtlijn: sommige koppels hebben minder tijd nodig, anderen juist meer. We stemmen de duur altijd af op jullie proces.",
-  },
-  {
-    icon: Calendar,
-    title: "Flexibele tijden",
-    text: "Sessies ook mogelijk in de avonduren en in de weekenden, passend bij jullie agenda.",
   },
 ];
 
