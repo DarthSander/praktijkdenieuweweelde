@@ -10,6 +10,11 @@ import AdviesForm from "./AdviesForm";
 import { WERKDAGEN_WOORD, bedragInEuro } from "@/lib/advies";
 import { isTestsleutel } from "@/lib/mollie";
 
+// De pagina wordt per bezoek opgebouwd, zodat het slot op het formulier
+// meteen meebeweegt met de sleutel die op dat moment is ingesteld. Anders
+// zou een uitrol met hergebruikte bouwresultaten de oude pagina bewaren.
+export const dynamic = "force-dynamic";
+
 const BEELD = "/pampas-breeze.jpg";
 const BEELD_ALT = "Pampasgras tegen een blauwe lucht";
 
