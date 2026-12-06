@@ -1,6 +1,7 @@
 // E-mail voor de intake-flow via Strato SMTP (nodemailer).
 // Het contactformulier blijft via Web3Forms (src/lib/email.ts) lopen.
 import nodemailer, { type Transporter } from "nodemailer";
+import { UITNODIGING, type Taal } from "@/lib/intake-teksten";
 
 let transporter: Transporter | null = null;
 
@@ -54,8 +55,10 @@ export async function sendIntakeMagicLink(args: {
   toEmail: string;
   name?: string | null;
   link: string;
+  taal?: Taal;
 }): Promise<void> {
-  const greeting = args.name ? `Beste ${escapeHtml(args.name)},` : "Beste,";
+  const m = UITNODIGING[args.taal ?? "nl"];
+  const greeting = m.aanhef(args.name ? escapeHtml(args.name) : null);
   const safeLink = escapeHtml(args.link);
 
   // E-mail in de huisstijl van de website (crème achtergrond, witte kaart,
@@ -87,7 +90,7 @@ export async function sendIntakeMagicLink(args: {
                   Relatiepraktijk de Nieuwe Weelde
                 </div>
                 <div style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;color:#8A7F7C;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;">
-                  Relatietherapie aan huis · Tilburg
+                  ${m.ondertitel}
                 </div>
               </td>
             </tr>
@@ -95,15 +98,13 @@ export async function sendIntakeMagicLink(args: {
             <tr>
               <td style="background:#ffffff;border-radius:16px;box-shadow:0 8px 30px rgba(94,82,79,.08);padding:40px 40px 36px;">
                 <h1 style="margin:0 0 18px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;color:#6B6866;line-height:1.25;">
-                  Intakeformulier
+                  ${m.kop}
                 </h1>
                 <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
                   ${greeting}
                 </p>
                 <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
-                  Fijn dat jullie aan de slag willen. Via onderstaande knop open je
-                  jouw persoonlijke intakeformulier. Vul het rustig en zelfstandig in.
-                  Zo kan ik onze eerste afspraak goed voorbereiden.
+                  ${m.inleiding}
                 </p>
                 <!-- CTA -->
                 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0;">
@@ -111,21 +112,21 @@ export async function sendIntakeMagicLink(args: {
                     <td align="center" bgcolor="#946B66" style="border-radius:9999px;">
                       <a href="${safeLink}" target="_blank"
                          style="display:inline-block;padding:14px 30px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:9999px;">
-                        Open het intakeformulier
+                        ${m.knop}
                       </a>
                     </td>
                   </tr>
                 </table>
                 <p style="margin:0 0 14px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#8A7F7C;">
-                  Werkt de knop niet? Kopieer dan deze link in je browser:<br>
+                  ${m.knopWerktNiet}<br>
                   <a href="${safeLink}" target="_blank" style="color:#946B66;word-break:break-all;">${safeLink}</a>
                 </p>
                 <p style="margin:0 0 22px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#8A7F7C;">
-                  Deze link is persoonlijk en blijft een beperkte tijd geldig.
+                  ${m.geldigheid}
                 </p>
                 <div style="border-top:1px solid #EDE6DD;padding-top:20px;">
                   <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
-                    Hartelijke groet,
+                    ${m.groet}
                   </p>
                   <img src="${SITE}/handtekening-eva.png" width="420" alt="Eva Mulder, relatietherapeut, Praktijk de Nieuwe Weelde. Telefoon 06 10096923, info@praktijkdenieuweweelde.nl, www.praktijkdenieuweweelde.nl" style="display:block;width:100%;max-width:420px;height:auto;border:0;">
                 </div>
@@ -134,7 +135,7 @@ export async function sendIntakeMagicLink(args: {
             <!-- voettekst -->
             <tr>
               <td align="center" style="padding:24px 16px 8px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12.5px;line-height:1.7;color:#A19890;">
-                Relatiepraktijk de Nieuwe Weelde · Tilburg e.o.<br>
+                ${m.voettekst}<br>
                 <a href="mailto:info@praktijkdenieuweweelde.nl" style="color:#946B66;text-decoration:none;">info@praktijkdenieuweweelde.nl</a>
                 &nbsp;·&nbsp; 06 10096923
               </td>
@@ -147,21 +148,12 @@ export async function sendIntakeMagicLink(args: {
   </html>
   `;
 
-  const text = `${args.name ? `Beste ${args.name},` : "Beste,"}
-
-Fijn dat jullie aan de slag willen. Vul het intakeformulier in via deze link:
-${args.link}
-
-Deze link is persoonlijk en blijft een beperkte tijd geldig.
-
-Hartelijke groet,
-Eva Mulder
-Relatiepraktijk de Nieuwe Weelde`;
+  const text = m.plat(m.aanhef(args.name ?? null), args.link);
 
   await getTransport().sendMail({
     from: getFrom(),
     to: args.toEmail,
-    subject: "Intakeformulier Relatiepraktijk de Nieuwe Weelde",
+    subject: m.onderwerp,
     html,
     text,
   });

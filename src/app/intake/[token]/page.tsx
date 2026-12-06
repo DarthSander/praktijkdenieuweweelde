@@ -45,6 +45,7 @@ export default async function IntakePage({
       token={token}
       defaultName={result.invite.client_name}
       defaultEmail={result.invite.client_email}
+      taal={result.invite.taal}
     />
   );
 }

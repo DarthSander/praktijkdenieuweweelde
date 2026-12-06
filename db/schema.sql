@@ -42,6 +42,9 @@ create table if not exists intake_invites (
   created_by    text
 );
 
+-- Taal van de uitnodiging en het formulier: 'nl' of 'en'.
+alter table intake_invites add column if not exists taal text not null default 'nl';
+
 create index if not exists intake_invites_token_idx   on intake_invites(token_hash);
 create index if not exists intake_invites_expires_idx on intake_invites(expires_at);
 
