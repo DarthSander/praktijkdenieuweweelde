@@ -7,6 +7,15 @@ function sleutel(): string {
   return k;
 }
 
+/**
+ * Een testsleutel stuurt bezoekers naar het proefscherm van Mollie, waar geen
+ * geld betaald wordt maar de bestelling wel als betaald kan terugkomen. Zolang
+ * die sleutel is ingesteld blijft het formulier dicht.
+ */
+export function isTestsleutel(): boolean {
+  return (process.env.MOLLIE_API_KEY ?? "").startsWith("test_");
+}
+
 type MolliePayment = {
   id: string;
   status: string;
