@@ -186,10 +186,38 @@ export async function sendIntakeSubmittedNotice(args: {
     from: getFrom(),
     to,
     subject: "Nieuwe intake ingevuld",
-    html: `<p>Er is een nieuw intakeformulier ingevuld.</p>
-           <p><strong>Naam:</strong> ${naam}<br>
-           <strong>E-mail:</strong> ${mail}</p>
-           <p>Bekijk en download de inzending in de admin onder <strong>Intake</strong>.</p>`,
+    html: `<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#F5F0EB;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0EB;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
+        <tr><td align="center" style="padding-bottom:18px;">
+          <img src="${SITE}/logo-mail.png" width="64" height="64" alt="" style="display:block;margin:0 auto 10px;width:64px;height:64px;border:0;">
+          <div style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;color:#946B66;letter-spacing:.3px;">
+            Relatiepraktijk de Nieuwe Weelde
+          </div>
+        </td></tr>
+      </table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:32px;">
+        <tr><td style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;color:#6B6866;padding-bottom:16px;">
+          Er is een nieuw intakeformulier ingevuld.
+        </td></tr>
+        <tr><td style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#5E524F;padding-bottom:20px;">
+          <strong>Naam:</strong> ${naam}<br>
+          <strong>E-mail:</strong> ${mail}
+        </td></tr>
+        <tr><td style="font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#5E524F;">
+          Bekijk en download de inzending in de admin onder <strong>Intake</strong>.
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`,
     text: `Er is een nieuw intakeformulier ingevuld.\nNaam: ${args.name ?? "(onbekend)"}\nE-mail: ${args.email ?? "(onbekend)"}\n\nBekijk de inzending in de admin onder Intake.`,
   });
 }
