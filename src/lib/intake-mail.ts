@@ -64,7 +64,16 @@ export async function sendIntakeMagicLink(args: {
   const html = `
   <!doctype html>
   <html lang="nl">
-  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <!--
+      Apple Mail en een paar andere clients laden deze letters en tonen dan de
+      echte huisstijl. Gmail en Outlook negeren ze en vallen terug op Georgia
+      en Arial, die hieronder overal als tweede keus staan. Meer kan een
+      e-mail niet afdwingen.
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  </head>
   <body style="margin:0;padding:0;background:#F5F0EB;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0EB;">
       <tr>
@@ -73,6 +82,7 @@ export async function sendIntakeMagicLink(args: {
             <!-- merkkop -->
             <tr>
               <td align="center" style="padding:8px 0 22px;">
+                <img src="${SITE}/logo-mail.png" width="64" height="64" alt="" style="display:block;margin:0 auto 10px;width:64px;height:64px;border:0;">
                 <div style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;color:#946B66;letter-spacing:.3px;">
                   Relatiepraktijk de Nieuwe Weelde
                 </div>
@@ -85,15 +95,15 @@ export async function sendIntakeMagicLink(args: {
             <tr>
               <td style="background:#ffffff;border-radius:16px;box-shadow:0 8px 30px rgba(94,82,79,.08);padding:40px 40px 36px;">
                 <h1 style="margin:0 0 18px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;color:#6B6866;line-height:1.25;">
-                  Je intakeformulier
+                  Intakeformulier
                 </h1>
                 <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
                   ${greeting}
                 </p>
                 <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
                   Fijn dat jullie aan de slag willen. Via onderstaande knop open je
-                  jouw persoonlijke intakeformulier. Vul het rustig en zelfstandig in
-                  &mdash; zo kan ik onze eerste afspraak goed voorbereiden.
+                  jouw persoonlijke intakeformulier. Vul het rustig en zelfstandig in.
+                  Zo kan ik onze eerste afspraak goed voorbereiden.
                 </p>
                 <!-- CTA -->
                 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0;">
@@ -114,11 +124,10 @@ export async function sendIntakeMagicLink(args: {
                   Deze link is persoonlijk en blijft een beperkte tijd geldig.
                 </p>
                 <div style="border-top:1px solid #EDE6DD;padding-top:20px;">
-                  <p style="margin:0;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
-                    Hartelijke groet,<br>
-                    <span style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:18px;color:#6B6866;">Eva Mulder</span><br>
-                    <span style="font-size:14px;color:#8A7F7C;">Relatietherapeut · de Nieuwe Weelde</span>
+                  <p style="margin:0 0 16px;font-family:Lato,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#5E524F;">
+                    Hartelijke groet,
                   </p>
+                  <img src="${SITE}/handtekening-eva.png" width="420" alt="Eva Mulder, relatietherapeut, Praktijk de Nieuwe Weelde. Telefoon 06 10096923, info@praktijkdenieuweweelde.nl, www.praktijkdenieuweweelde.nl" style="display:block;width:100%;max-width:420px;height:auto;border:0;">
                 </div>
               </td>
             </tr>
@@ -152,7 +161,7 @@ Relatiepraktijk de Nieuwe Weelde`;
   await getTransport().sendMail({
     from: getFrom(),
     to: args.toEmail,
-    subject: "Je intakeformulier van Relatiepraktijk de Nieuwe Weelde",
+    subject: "Intakeformulier Relatiepraktijk de Nieuwe Weelde",
     html,
     text,
   });
@@ -197,9 +206,22 @@ export async function sendAdviesKlaar(args: {
 
   // Bewust zonder de inhoud van het advies: een mailbox kan meegelezen worden.
   const html = `<!doctype html>
-<html lang="nl"><body style="margin:0;padding:0;background:#F5F0EB;">
+<html lang="nl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#F5F0EB;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F0EB;padding:32px 12px;">
     <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
+        <tr><td align="center" style="padding-bottom:18px;">
+          <img src="${SITE}/logo-mail.png" width="64" height="64" alt="" style="display:block;margin:0 auto 10px;width:64px;height:64px;border:0;">
+          <div style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;color:#946B66;letter-spacing:.3px;">
+            Relatiepraktijk de Nieuwe Weelde
+          </div>
+        </td></tr>
+      </table>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;padding:32px;">
         <tr><td style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:22px;color:#6B6866;padding-bottom:16px;">
           Je advies staat klaar
