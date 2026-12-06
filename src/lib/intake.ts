@@ -3,6 +3,7 @@
 // De ruwe token zit alleen in de magic link (de e-mail naar de klant).
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { getSql } from "@/lib/db";
+import { leesTaal, type Taal } from "@/lib/intake-teksten";
 
 const DEFAULT_EXPIRY_DAYS = 14;
 
@@ -17,6 +18,7 @@ export type InviteRow = {
   used_at: Date | null;
   submission_id: string | null;
   created_by: string | null;
+  taal: Taal;
 };
 
 /**
@@ -74,6 +76,7 @@ export async function createInvite(args: {
   name?: string | null;
   email: string;
   createdBy?: string | null;
+  taal?: Taal;
 }): Promise<{ inviteId: string; rawToken: string; expiresAt: string }> {
   const sql = getSql();
   const rawToken = generateToken();
@@ -82,8 +85,9 @@ export async function createInvite(args: {
   ).toISOString();
 
   const rows = (await sql`
-    insert into intake_invites (client_name, client_email, token_hash, expires_at, created_by)
-    values (${args.name ?? null}, ${args.email}, ${hashToken(rawToken)}, ${expiresAt}, ${args.createdBy ?? null})
+    insert into intake_invites (client_name, client_email, token_hash, expires_at, created_by, taal)
+    values (${args.name ?? null}, ${args.email}, ${hashToken(rawToken)}, ${expiresAt}, ${args.createdBy ?? null},
+            ${args.taal ?? "nl"})
     returning id
   `) as { id: string }[];
   const data = rows[0];
@@ -104,7 +108,7 @@ export async function getValidInvite(rawToken: string): Promise<ValidationResult
     const sql = getSql();
     const rows = (await sql`
       select id, created_at, client_name, client_email, token_hash, expires_at,
-             used_at, submission_id, created_by
+             used_at, submission_id, created_by, taal
       from intake_invites
       where token_hash = ${hashToken(rawToken)}
       limit 1
@@ -117,6 +121,7 @@ export async function getValidInvite(rawToken: string): Promise<ValidationResult
   }
 
   if (!data) return { ok: false, reason: "invalid" };
+  data.taal = leesTaal(data.taal);
   if (data.used_at) return { ok: false, reason: "used" };
   if (new Date(data.expires_at).getTime() <= Date.now()) {
     return { ok: false, reason: "expired" };

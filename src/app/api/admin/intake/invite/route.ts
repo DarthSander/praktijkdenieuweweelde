@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { createInvite } from "@/lib/intake";
 import { sendIntakeMagicLink } from "@/lib/intake-mail";
+import { leesTaal } from "@/lib/intake-teksten";
 
 export const runtime = "nodejs";
 
@@ -20,13 +21,14 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "Niet ingelogd" }, { status: 401 });
   }
 
-  let body: { name?: string; email?: string };
+  let body: { name?: string; email?: string; taal?: string };
   try {
     body = await req.json();
   } catch {
     return Response.json({ error: "Ongeldige aanvraag" }, { status: 400 });
   }
 
+  const taal = leesTaal(body.taal);
   const email = (body.email ?? "").trim().toLowerCase();
   const name = (body.name ?? "").trim();
   if (!EMAIL_RE.test(email)) {
@@ -42,6 +44,7 @@ export async function POST(req: NextRequest) {
       name: name || null,
       email,
       createdBy: admin.email,
+      taal,
     });
     link = `${baseUrl(req)}/intake/${rawToken}`;
   } catch (err) {
@@ -53,7 +56,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    await sendIntakeMagicLink({ toEmail: email, name: name || null, link });
+    await sendIntakeMagicLink({ toEmail: email, name: name || null, link, taal });
   } catch (err) {
     // De link bestaat en werkt. Alleen het versturen ging mis, dus geef hem
     // terug: dan kan hij met de hand verstuurd worden terwijl de mail hapert.

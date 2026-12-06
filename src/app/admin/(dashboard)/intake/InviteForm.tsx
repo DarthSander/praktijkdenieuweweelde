@@ -14,6 +14,7 @@ const inputClass =
 export default function InviteForm() {
   const [state, setState] = useState<State>({ status: "idle" });
   const [gekopieerd, setGekopieerd] = useState(false);
+  const [taal, setTaal] = useState<"nl" | "en">("nl");
 
   async function kopieer(link: string) {
     try {
@@ -37,7 +38,7 @@ export default function InviteForm() {
       const res = await fetch("/api/admin/intake/invite", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email }),
+        body: JSON.stringify({ name, email, taal }),
       });
       const json = await res.json();
       if (!res.ok || !json.ok) {
@@ -69,6 +70,35 @@ export default function InviteForm() {
           E-mailadres
         </label>
         <input id="email" name="email" type="email" required placeholder="klant@email.nl" className={inputClass} />
+      </div>
+
+      <div>
+        <span className="block text-xs font-semibold text-[#C4A4A0] uppercase tracking-wide mb-1.5">
+          Taal
+        </span>
+        <div className="flex gap-2">
+          {([
+            ["nl", "Nederlands"],
+            ["en", "Engels"],
+          ] as const).map(([code, label]) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => setTaal(code)}
+              aria-pressed={taal === code}
+              className={`px-4 py-2 rounded-full text-sm font-semibold border transition ${
+                taal === code
+                  ? "bg-[#946B66] text-white border-[#946B66]"
+                  : "bg-white text-[#5E524F] border-[#EDE6DD] hover:border-[#C4A4A0]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs text-[#C4A4A0]">
+          Bepaalt de taal van de uitnodigingsmail en van het formulier zelf.
+        </p>
       </div>
 
       <button
