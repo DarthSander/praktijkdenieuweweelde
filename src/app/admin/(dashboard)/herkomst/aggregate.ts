@@ -7,7 +7,6 @@ export type VisitRow = {
   referrer: string | null;
   utm_source: string | null;
   views: number;
-  ms: number;
   converted: boolean;
 };
 
@@ -28,7 +27,6 @@ export type SourceStats = {
   visits: number;
   visitors: number;
   views: number;
-  ms: number;
   leads: number;
   /** Landingspagina's van deze bron, aflopend op aantal bezoeken. */
   landings: [string, number][];
@@ -69,14 +67,13 @@ export function aggregate(rows: VisitRow[]): {
     if (!s) {
       s = {
         label, category, visits: 0, visitors: new Set(),
-        views: 0, ms: 0, leads: 0, landings: new Map(),
+        views: 0, leads: 0, landings: new Map(),
       };
       sources.set(label, s);
     }
     s.visits += 1;
     s.visitors.add(row.visitor_id);
     s.views += row.views;
-    s.ms += row.ms;
     if (row.converted) s.leads += 1;
 
     const path = row.landing_path ?? "—";

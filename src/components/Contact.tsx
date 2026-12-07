@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MapPin, Mail, Phone } from "lucide-react";
-import { trackLead } from "@/lib/analytics";
-import { reportLead } from "@/components/VisitorTracker";
+import { reportLead } from "@/components/Teller";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -41,7 +40,6 @@ export default function Contact() {
 
       if (json.success) {
         setStatus("success");
-        trackLead("contact");
         reportLead("contact");
         form.reset();
       } else {
