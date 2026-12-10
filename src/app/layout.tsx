@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Lato } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/chat/ChatWidget";
-import Meting from "@/components/Meting";
-import CookieBanner from "@/components/CookieBanner";
+import Teller from "@/components/Teller";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -234,8 +233,7 @@ export default function RootLayout({
       <body>
         {children}
         <ChatWidget />
-        <Meting />
-        <CookieBanner />
+        <Teller />
       </body>
     </html>
   );

@@ -6,7 +6,7 @@
 // database-wijziging: geef nieuwe velden simpelweg een `name`.
 import { useEffect, useRef, useState } from "react";
 import styles from "./IntakeForm.module.css";
-import { trackLead } from "@/lib/analytics";
+import { reportLead } from "@/components/Teller";
 import { FORMULIER, ONDERWERPEN, type Taal } from "@/lib/intake-teksten";
 
 // Combineert module-classnames (incl. kebab-case) tot één className-string.
@@ -99,7 +99,7 @@ export default function IntakeForm({
         return;
       }
       setStatus("success");
-      trackLead("intake");
+      reportLead("intake");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setError(t.foutNetwerk);
