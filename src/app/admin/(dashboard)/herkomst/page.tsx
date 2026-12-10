@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSql } from "@/lib/db";
-import { formatDateTime, timeAgo } from "@/lib/visitor-format";
+import { formatDateTime, formatDuration, timeAgo } from "@/lib/visitor-format";
 import { CATEGORY_LABELS, trafficSource, type SourceCategory } from "@/lib/traffic-source";
 import { aggregate, type LeadRow, type VisitRow } from "./aggregate";
 
@@ -46,10 +46,11 @@ export default async function HerkomstPage({
         select v.visitor_id::text as visitor_id,
                v.landing_path, v.referrer, v.utm_source,
                coalesce(p.views, 0)::int as views,
+               coalesce(p.ms, 0)::float8 as ms,
                exists (select 1 from leads l where l.visit_id = v.id) as converted
         from visits v
         left join lateral (
-          select count(*)::int as views
+          select count(*)::int as views, sum(duration_ms)::float8 as ms
           from pageviews where visit_id = v.id
         ) p on true
         where v.started_at > now() - make_interval(days => ${days})
@@ -220,6 +221,10 @@ export default async function HerkomstPage({
                             <div>
                               <dt className="text-xs text-[#C4A4A0]">Pagina&apos;s per bezoek</dt>
                               <dd className="text-[#5E524F]">{(s.views / s.visits).toFixed(1)}</dd>
+                            </div>
+                            <div>
+                              <dt className="text-xs text-[#C4A4A0]">Gem. tijd per bezoek</dt>
+                              <dd className="text-[#5E524F]">{formatDuration(s.ms / s.visits)}</dd>
                             </div>
                             <div className="min-w-0">
                               <dt className="text-xs text-[#C4A4A0]">Komt binnen op</dt>
