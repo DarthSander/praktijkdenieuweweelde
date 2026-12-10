@@ -67,6 +67,8 @@ export default function Footer() {
               &nbsp;&middot;&nbsp;
               <Link href="/algemene-voorwaarden" className="hover:text-[#E8D5D2] transition">Algemene voorwaarden</Link>
               &nbsp;&middot;&nbsp;
+              <Link href="/vacature-relatietherapeut" className="hover:text-[#E8D5D2] transition">Vacature</Link>
+              &nbsp;&middot;&nbsp;
               <Link href="/klachtenregeling" className="hover:text-[#E8D5D2] transition">Klachtenregeling</Link>
             </p>
           </div>
