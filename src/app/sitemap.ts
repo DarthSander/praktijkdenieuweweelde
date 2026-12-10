@@ -10,6 +10,7 @@ const LANDING_LAST_UPDATED = new Date("2026-10-14");
 const LEGAL_LAST_UPDATED = new Date("2026-04-20");
 const SITE_LAUNCH_DATE = new Date("2026-04-20");
 const ONLINE_ADVIES_LIVE = new Date("2026-12-03");
+const VACATURE_GEPLAATST = new Date("2026-12-10");
 
 // Core service pages rank higher than regional/niche variants.
 const LANDING_PRIORITY: Record<string, number> = {
@@ -30,6 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       images: [`${BASE_URL}/pampas-water.jpg`],
+    },
+    {
+      url: `${BASE_URL}/vacature-relatietherapeut`,
+      lastModified: VACATURE_GEPLAATST,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
       url: `${BASE_URL}/online-relatieadvies`,
