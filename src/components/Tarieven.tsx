@@ -37,7 +37,7 @@ const plans = [
   {
     title: "Online relatietherapie",
     subtitle: "E\u00e9n gesprek via Teams, samen of alleen",
-    sessions: "Voor wie geen traject wil",
+    sessions: "Voor wie niet in de buurt woont, of genoeg heeft aan één of twee gesprekken",
     price: 115,
     priceSuffix: ",-",
     per: "/ 45 minuten",
@@ -47,7 +47,7 @@ const plans = [
       "Samen of alleen aansluiten",
       "E\u00e9n afspraak, geen traject",
     ],
-    cta: "Een moment afspreken",
+    cta: "Afspraak maken",
     href: "/online-relatietherapie",
     delay: "500",
   },
