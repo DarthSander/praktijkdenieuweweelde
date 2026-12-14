@@ -299,3 +299,6 @@ create table if not exists gesprek_boekingen (
 
 create index if not exists gesprek_created_idx on gesprek_boekingen(created_at desc);
 create index if not exists gesprek_status_idx  on gesprek_boekingen(status, created_at desc);
+
+-- De momenten waarop iemand kan. Minstens drie, zodat er iets te kiezen valt.
+alter table gesprek_boekingen add column if not exists momenten text[];

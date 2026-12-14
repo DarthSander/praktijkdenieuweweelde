@@ -45,7 +45,7 @@ const plans = [
     features: [
       "Online via Teams",
       "Samen of alleen aansluiten",
-      "E\u00e9n afspraak, geen traject",
+      "Dezelfde methode als in een traject",
     ],
     cta: "Afspraak maken",
     href: "/online-relatietherapie",

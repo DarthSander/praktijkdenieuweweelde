@@ -14,6 +14,25 @@ export const MINUTEN = 45;
 /** Binnen hoeveel werkdagen Eva met momenten komt. */
 export const REACTIE_WOORD = "meestal binnen één werkdag en uiterlijk binnen twee";
 
+/** De momenten waarop Eva dit gesprek inplant. Mensen kruisen aan wat past;
+ * zij stuurt daarna concrete data op de aangekruiste momenten. */
+export const MOMENTEN: string[] = [
+  "Maandag 10:00",
+  "Maandag 13:00",
+  "Maandag 19:30",
+  "Dinsdag 19:00",
+  "Donderdag 10:00",
+  "Donderdag 13:00",
+  "Donderdag 19:30",
+  "Vrijdag 10:00",
+  "Vrijdag 13:00",
+  "Vrijdag 19:30",
+  "Zaterdag 13:00",
+];
+
+/** Zo veel moeten er minstens aangekruist zijn, anders valt er niets te kiezen. */
+export const MIN_MOMENTEN = 3;
+
 /** De maximale lengte per veld. Het formulier bewaakt dezelfde grenzen. */
 export const MAX = {
   naam: 80,

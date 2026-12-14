@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { MAX } from "@/lib/gesprek";
+import { MAX, MIN_MOMENTEN, MOMENTEN } from "@/lib/gesprek";
 
 const invoer =
   "w-full rounded-xl border border-[#D4B5B1] bg-white px-4 py-3 text-[#5E524F] placeholder-[#C4A4A0] focus:border-[#946B66] focus:outline-none";
@@ -11,10 +11,15 @@ export default function GesprekForm() {
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
   const [onveilig, setOnveilig] = useState<boolean | null>(null);
+  const [momenten, setMomenten] = useState<string[]>([]);
 
   async function verstuur(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (bezig) return;
+    if (momenten.length < MIN_MOMENTEN) {
+      setFout("Kruis minstens drie momenten aan, dan kan ik er een voorstellen.");
+      return;
+    }
     setBezig(true);
     setFout(null);
     const data = new FormData(e.currentTarget);
@@ -26,6 +31,7 @@ export default function GesprekForm() {
           naam: data.get("naam"),
           email: data.get("email"),
           samenstelling: data.get("samenstelling"),
+          momenten,
           toelichting: data.get("toelichting"),
           onveilig: onveilig === true,
           herroeping: data.get("herroeping") === "on",
@@ -98,6 +104,29 @@ export default function GesprekForm() {
         <label className={label} htmlFor="toelichting">Waar wil je het over hebben? (mag kort)</label>
         <textarea id="toelichting" name="toelichting" rows={3} maxLength={MAX.toelichting} className={invoer} />
       </div>
+
+      <fieldset>
+        <legend className={label}>Welke momenten passen? Kruis er minstens drie aan.</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {MOMENTEN.map((moment) => (
+            <label key={moment} className="flex items-center gap-2 text-[#5E524F]">
+              <input
+                type="checkbox"
+                checked={momenten.includes(moment)}
+                onChange={(e) =>
+                  setMomenten((vorige) =>
+                    e.target.checked ? [...vorige, moment] : vorige.filter((x) => x !== moment),
+                  )
+                }
+              />
+              {moment}
+            </label>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-[#5E524F]/70">
+          {momenten.length} aangekruist. Hierop stuur ik je concrete data.
+        </p>
+      </fieldset>
 
       <fieldset>
         <legend className={label}>Is er bij jullie thuis sprake van onveiligheid?</legend>

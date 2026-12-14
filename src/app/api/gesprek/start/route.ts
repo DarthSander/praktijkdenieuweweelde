@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { getSql } from "@/lib/db";
 import { isTestsleutel, maakBetaling } from "@/lib/mollie";
-import { BEDRAG_CENT, MAX, bedragVoorMollie, veld } from "@/lib/gesprek";
+import { BEDRAG_CENT, MAX, MIN_MOMENTEN, MOMENTEN, bedragVoorMollie, veld } from "@/lib/gesprek";
 
 export const runtime = "nodejs";
 
@@ -42,6 +42,9 @@ export async function POST(req: NextRequest) {
   const email = veld(body.email, MAX.email);
   const toelichting = veld(body.toelichting, MAX.toelichting);
   const samenstelling = body.samenstelling === "alleen" ? "alleen" : "samen";
+  const momenten = Array.isArray(body.momenten)
+    ? [...new Set(body.momenten.filter((d): d is string => typeof d === "string" && MOMENTEN.includes(d)))]
+    : [];
   const herroeping = body.herroeping === true;
   const onveilig = body.onveilig === true;
 
@@ -57,6 +60,12 @@ export async function POST(req: NextRequest) {
   if (body.samenstelling !== "samen" && body.samenstelling !== "alleen") {
     return Response.json({ error: "Geef aan of je samen of alleen aansluit." }, { status: 400 });
   }
+  if (momenten.length < MIN_MOMENTEN) {
+    return Response.json(
+      { error: "Kruis minstens drie momenten aan, dan kan ik er een voorstellen." },
+      { status: 400 },
+    );
+  }
   if (!herroeping) {
     return Response.json(
       { error: "Zonder je akkoord op het laatste vinkje kan ik de afspraak niet vastleggen." },
@@ -69,9 +78,9 @@ export async function POST(req: NextRequest) {
     const sql = getSql();
     await sql`
       insert into gesprek_boekingen
-        (id, naam, email, samenstelling, toelichting, herroeping_akkoord, bedrag_cent)
+        (id, naam, email, samenstelling, toelichting, momenten, herroeping_akkoord, bedrag_cent)
       values
-        (${id}, ${naam}, ${email}, ${samenstelling}, ${toelichting}, ${herroeping}, ${BEDRAG_CENT})
+        (${id}, ${naam}, ${email}, ${samenstelling}, ${toelichting}, ${momenten}, ${herroeping}, ${BEDRAG_CENT})
     `;
 
     const url = basis(req);

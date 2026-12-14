@@ -8,6 +8,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-schema";
 import GesprekForm from "./GesprekForm";
 import { MINUTEN, bedragExclBtw, bedragInEuro } from "@/lib/gesprek";
+import { GESPREK_FAQS, gesprekFaqJsonLd } from "@/lib/gesprek-faq";
 import { isTestsleutel } from "@/lib/mollie";
 
 // De pagina wordt per bezoek opgebouwd, zodat het slot op het formulier
@@ -19,7 +20,7 @@ const BEELD = "/pampas-water.jpg";
 const BEELD_ALT = "Pampasgras aan het water";
 
 const INTRO =
-  "Dit is één gesprek van 45 minuten, online via Teams, met of zonder je partner erbij. Geen traject. Je legt voor wat er speelt, we kijken er samen naar, en daarna bepaal je zelf wat je ermee doet.";
+  "Dit is één gesprek van 45 minuten, online via Teams, met of zonder je partner erbij. Je legt voor wat er speelt, we kijken er samen naar, en daarna bepaal je zelf wat je ermee doet.";
 
 // Bewust zonder plaatsnaam: dit gesprek is niet aan Tilburg gebonden.
 export const metadata: Metadata = {
@@ -27,12 +28,12 @@ export const metadata: Metadata = {
     absolute: "Online relatietherapie | Eén gesprek van 45 minuten",
   },
   description:
-    "Een online gesprek van 45 minuten via Teams, samen of alleen. Geen traject. € 115 inclusief btw.",
+    "Een online gesprek van 45 minuten via Teams, samen of alleen. € 115 inclusief btw.",
   alternates: { canonical: ADRES },
   openGraph: {
     title: "Online relatietherapie | Eén gesprek van 45 minuten",
     description:
-      "Een online gesprek van 45 minuten via Teams, samen of alleen. Geen traject. € 115 inclusief btw.",
+      "Een online gesprek van 45 minuten via Teams, samen of alleen. € 115 inclusief btw.",
     url: ADRES,
     type: "website",
     images: [{ url: BEELD, alt: BEELD_ALT }],
@@ -71,9 +72,9 @@ const FEITEN: [typeof Clock, string, string][] = [
 ];
 
 const STAPPEN: string[] = [
-  "Je betaalt vooraf en vult je e-mailadres in. Alles daarna gaat per mail.",
-  "Ik mail je twee of drie momenten, meestal binnen één werkdag en uiterlijk binnen twee.",
-  "Voor de afspraak stuur ik je een korte vragenlijst, die ik lees voordat we elkaar spreken.",
+  "Je betaalt vooraf en kruist aan welke momenten je passen.",
+  "Ik mail je concrete data op die momenten, met een korte vragenlijst erbij. Meestal binnen één werkdag, uiterlijk binnen twee.",
+  "Die vragenlijst lees ik voordat we elkaar spreken.",
 ];
 
 export default function Pagina() {
@@ -84,6 +85,10 @@ export default function Pagina() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(dienst) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(gesprekFaqJsonLd) }}
       />
       <script
         type="application/ld+json"
@@ -196,7 +201,23 @@ export default function Pagina() {
             </div>
           </section>
 
-          <RelatedLinks
+          <section className="bg-white pb-14">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-6">
+              Veelgestelde vragen
+            </h2>
+            <dl className="space-y-6">
+              {GESPREK_FAQS.map(({ q, a }) => (
+                <div key={q}>
+                  <dt className="font-semibold text-[#6B6866] mb-1">{q}</dt>
+                  <dd className="text-[#5E524F] leading-relaxed">{a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <RelatedLinks
             heading="Lees verder"
             intro="Hoe IBCT werkt, waar ik aan huis kom en wat jullie kunnen verwachten."
             landings={["ibct-relatietherapie", "relatietherapie-aan-huis"]}

@@ -12,6 +12,7 @@ type Rij = {
   email: string;
   samenstelling: "samen" | "alleen";
   toelichting: string | null;
+  momenten: string[] | null;
   bedrag_cent: number;
 };
 
@@ -53,7 +54,7 @@ export default async function GesprekkenOverzicht() {
   try {
     const sql = getSql();
     rijen = (await sql`
-      select id, created_at, status, naam, email, samenstelling, toelichting, bedrag_cent
+      select id, created_at, status, naam, email, samenstelling, toelichting, momenten, bedrag_cent
       from gesprek_boekingen
       where status <> 'wacht_op_betaling'
          or created_at > now() - interval '2 hours'
@@ -101,6 +102,11 @@ export default async function GesprekkenOverzicht() {
                 </span>
               </div>
               {r.toelichting && <p className="mt-2 text-sm text-[#5E524F]">{r.toelichting}</p>}
+              {r.momenten && r.momenten.length > 0 && (
+                <p className="mt-2 text-sm text-[#5E524F]">
+                  <span className="text-[#C4A4A0]">Kan op:</span> {r.momenten.join(" \u00b7 ")}
+                </p>
+              )}
               <p className="mt-2 text-xs text-[#C4A4A0]">
                 {tijd(r.created_at)} · {r.email} · € {bedragInEuro(r.bedrag_cent)}
               </p>
