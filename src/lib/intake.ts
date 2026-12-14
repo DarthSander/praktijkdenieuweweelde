@@ -19,6 +19,7 @@ export type InviteRow = {
   submission_id: string | null;
   created_by: string | null;
   taal: Taal;
+  kort: boolean;
 };
 
 /**
@@ -77,6 +78,7 @@ export async function createInvite(args: {
   email: string;
   createdBy?: string | null;
   taal?: Taal;
+  kort?: boolean;
 }): Promise<{ inviteId: string; rawToken: string; expiresAt: string }> {
   const sql = getSql();
   const rawToken = generateToken();
@@ -85,9 +87,9 @@ export async function createInvite(args: {
   ).toISOString();
 
   const rows = (await sql`
-    insert into intake_invites (client_name, client_email, token_hash, expires_at, created_by, taal)
+    insert into intake_invites (client_name, client_email, token_hash, expires_at, created_by, taal, kort)
     values (${args.name ?? null}, ${args.email}, ${hashToken(rawToken)}, ${expiresAt}, ${args.createdBy ?? null},
-            ${args.taal ?? "nl"})
+            ${args.taal ?? "nl"}, ${args.kort ?? false})
     returning id
   `) as { id: string }[];
   const data = rows[0];
@@ -108,7 +110,7 @@ export async function getValidInvite(rawToken: string): Promise<ValidationResult
     const sql = getSql();
     const rows = (await sql`
       select id, created_at, client_name, client_email, token_hash, expires_at,
-             used_at, submission_id, created_by, taal
+             used_at, submission_id, created_by, taal, kort
       from intake_invites
       where token_hash = ${hashToken(rawToken)}
       limit 1
@@ -122,6 +124,7 @@ export async function getValidInvite(rawToken: string): Promise<ValidationResult
 
   if (!data) return { ok: false, reason: "invalid" };
   data.taal = leesTaal(data.taal);
+  data.kort = data.kort === true;
   if (data.used_at) return { ok: false, reason: "used" };
   if (new Date(data.expires_at).getTime() <= Date.now()) {
     return { ok: false, reason: "expired" };

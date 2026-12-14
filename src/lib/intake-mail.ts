@@ -1,7 +1,7 @@
 // E-mail voor de intake-flow via Strato SMTP (nodemailer).
 // Het contactformulier blijft via Web3Forms (src/lib/email.ts) lopen.
 import nodemailer, { type Transporter } from "nodemailer";
-import { UITNODIGING, type Taal } from "@/lib/intake-teksten";
+import { UITNODIGING, type Taal, type Uitnodiging } from "@/lib/intake-teksten";
 
 let transporter: Transporter | null = null;
 
@@ -56,8 +56,10 @@ export async function sendIntakeMagicLink(args: {
   name?: string | null;
   link: string;
   taal?: Taal;
+  /** Andere tekst in dezelfde opmaak, bijvoorbeeld na een betaald gesprek. */
+  teksten?: Uitnodiging;
 }): Promise<void> {
-  const m = UITNODIGING[args.taal ?? "nl"];
+  const m = args.teksten ?? UITNODIGING[args.taal ?? "nl"];
   const greeting = m.aanhef(args.name ? escapeHtml(args.name) : null);
   const safeLink = escapeHtml(args.link);
 

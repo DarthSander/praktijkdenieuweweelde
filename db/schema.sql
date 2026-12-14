@@ -302,3 +302,6 @@ create index if not exists gesprek_status_idx  on gesprek_boekingen(status, crea
 
 -- De momenten waarop iemand kan. Minstens drie, zodat er iets te kiezen valt.
 alter table gesprek_boekingen add column if not exists momenten text[];
+
+-- Een verkorte vragenlijst, voor het eenmalige online gesprek.
+alter table intake_invites add column if not exists kort boolean not null default false;

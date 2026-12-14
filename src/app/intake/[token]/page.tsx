@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { InviteProblem } from "@/lib/intake";
 import { INVITE_MESSAGE, getValidInvite } from "@/lib/intake";
 import IntakeForm from "@/components/IntakeForm";
+import KortIntakeForm from "@/components/KortIntakeForm";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +41,10 @@ export default async function IntakePage({
     return <InvalidNotice reason={result.reason} />;
   }
 
+  const Formulier = result.invite.kort ? KortIntakeForm : IntakeForm;
+
   return (
-    <IntakeForm
+    <Formulier
       token={token}
       defaultName={result.invite.client_name}
       defaultEmail={result.invite.client_email}

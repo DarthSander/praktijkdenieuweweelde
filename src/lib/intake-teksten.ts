@@ -309,6 +309,20 @@ export const FORMULIER: Record<Taal, Formulierteksten> = {
 };
 
 /** De tekst van de uitnodigingsmail, in beide talen. */
+export type Uitnodiging = {
+  onderwerp: string;
+  aanhef: (naam: string | null) => string;
+  kop: string;
+  ondertitel: string;
+  inleiding: string;
+  knop: string;
+  knopWerktNiet: string;
+  geldigheid: string;
+  groet: string;
+  voettekst: string;
+  plat: (aanhef: string, link: string) => string;
+};
+
 export const UITNODIGING: Record<
   Taal,
   {
@@ -370,5 +384,75 @@ This link is personal and stays valid for a limited time.
 Kind regards,
 Eva Mulder
 Relatiepraktijk de Nieuwe Weelde`,
+  },
+};
+
+/** De mail na een betaald online gesprek: bevestiging plus de vragenlijst. */
+export const UITNODIGING_GESPREK: Record<Taal, Uitnodiging> = {
+  nl: {
+    onderwerp: "Online gesprek Relatiepraktijk de Nieuwe Weelde",
+    aanhef: (naam) => (naam ? `Beste ${naam},` : "Beste,"),
+    kop: "Je afspraak is betaald",
+    ondertitel: "Online gesprek \u00b7 45 minuten",
+    inleiding:
+      "Dank je wel, je betaling is binnen. Via onderstaande knop open je een korte vragenlijst. Die lees ik voordat we elkaar spreken. De data voor het gesprek mail ik je apart, meestal binnen \u00e9\u00e9n werkdag en uiterlijk binnen twee.",
+    knop: "Open de vragenlijst",
+    knopWerktNiet: "Werkt de knop niet? Kopieer dan deze link in je browser:",
+    geldigheid: "Deze link is persoonlijk en blijft een beperkte tijd geldig.",
+    groet: "Hartelijke groet,",
+    voettekst: "Relatiepraktijk de Nieuwe Weelde",
+    plat: (aanhef, link) => `${aanhef}
+
+Dank je wel, je betaling is binnen. Vul de korte vragenlijst in via deze link:
+${link}
+
+De data voor het gesprek mail ik je apart, meestal binnen \u00e9\u00e9n werkdag en uiterlijk binnen twee.
+
+Deze link is persoonlijk en blijft een beperkte tijd geldig.
+
+Hartelijke groet,
+Eva Mulder
+Relatiepraktijk de Nieuwe Weelde`,
+  },
+  en: {
+    onderwerp: "Online session Relatiepraktijk de Nieuwe Weelde",
+    aanhef: (naam) => (naam ? `Dear ${naam},` : "Hello,"),
+    kop: "Your appointment is paid",
+    ondertitel: "Online session \u00b7 45 minutes",
+    inleiding:
+      "Thank you, your payment came through. The button below opens a short questionnaire. I read it before we speak. I will email you the possible dates separately, usually within one working day and at the latest within two.",
+    knop: "Open the questionnaire",
+    knopWerktNiet: "Button not working? Copy this link into your browser:",
+    geldigheid: "This link is personal and remains valid for a limited time.",
+    groet: "Kind regards,",
+    voettekst: "Relatiepraktijk de Nieuwe Weelde",
+    plat: (aanhef, link) => `${aanhef}
+
+Thank you, your payment came through. Please fill in the short questionnaire here:
+${link}
+
+I will email you the possible dates separately.
+
+This link is personal and remains valid for a limited time.
+
+Kind regards,
+Eva Mulder
+Relatiepraktijk de Nieuwe Weelde`,
+  },
+};
+
+/** Wat er anders heet op de verkorte vragenlijst voor het online gesprek. */
+export const KORT_TEKSTEN: Record<Taal, { kop: string; intro: string; verstuur: string }> = {
+  nl: {
+    kop: "Vragenlijst voor ons gesprek",
+    intro:
+      "Een paar vragen vooraf, zodat ik ons gesprek kan voorbereiden. Vul in wat je kwijt wilt; uitgebreid hoeft niet. Sluiten jullie samen aan, vul hem dan in zoals het voor jou klopt.",
+    verstuur: "Verstuur",
+  },
+  en: {
+    kop: "A few questions before we speak",
+    intro:
+      "A few questions beforehand, so I can prepare our conversation. Write down what you want to share; it does not have to be extensive. If you are joining together, fill it in as it is true for you.",
+    verstuur: "Send",
   },
 };

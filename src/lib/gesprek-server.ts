@@ -2,6 +2,9 @@
 import { getSql } from "@/lib/db";
 import { leesBetaling } from "@/lib/mollie";
 import { sendNotificationEmail } from "@/lib/email";
+import { createInvite } from "@/lib/intake";
+import { sendIntakeMagicLink } from "@/lib/intake-mail";
+import { UITNODIGING_GESPREK } from "@/lib/intake-teksten";
 
 const ONTVANGER =
   process.env.EVA_EMAIL || process.env.MAIL_TO || "Info@praktijkdenieuweweelde.nl";
@@ -28,6 +31,27 @@ export async function markeerBetaald(mollieId: string): Promise<"betaald" | "gen
 
   const boeking = rijen[0];
   const wie = boeking.samenstelling === "samen" ? "samen met de partner" : "alleen";
+
+  // De klant krijgt meteen een bevestiging met een persoonlijke link naar de
+  // verkorte vragenlijst. Mislukt dat, dan blijft de betaling gewoon staan en
+  // kan Eva de link alsnog met de hand sturen vanuit haar beheergedeelte.
+  try {
+    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.praktijkdenieuweweelde.nl").replace(/\/$/, "");
+    const { rawToken } = await createInvite({
+      name: boeking.naam,
+      email: boeking.email,
+      createdBy: "online gesprek",
+      kort: true,
+    });
+    await sendIntakeMagicLink({
+      toEmail: boeking.email,
+      name: boeking.naam,
+      link: `${site}/intake/${rawToken}`,
+      teksten: UITNODIGING_GESPREK.nl,
+    });
+  } catch (err) {
+    console.error("Bevestigingsmail met vragenlijst mislukt", err);
+  }
   try {
     await sendNotificationEmail({
       toEmail: ONTVANGER,

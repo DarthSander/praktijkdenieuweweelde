@@ -15,6 +15,7 @@ export default function InviteForm() {
   const [state, setState] = useState<State>({ status: "idle" });
   const [gekopieerd, setGekopieerd] = useState(false);
   const [taal, setTaal] = useState<"nl" | "en">("nl");
+  const [kort, setKort] = useState(false);
 
   async function kopieer(link: string) {
     try {
@@ -38,7 +39,7 @@ export default function InviteForm() {
       const res = await fetch("/api/admin/intake/invite", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, taal }),
+        body: JSON.stringify({ name, email, taal, kort }),
       });
       const json = await res.json();
       if (!res.ok || !json.ok) {
@@ -98,6 +99,22 @@ export default function InviteForm() {
         </div>
         <p className="mt-1.5 text-xs text-[#C4A4A0]">
           Bepaalt de taal van de uitnodigingsmail en van het formulier zelf.
+        </p>
+      </div>
+
+      <div>
+        <label className="flex items-start gap-2 text-sm text-[#5E524F]">
+          <input
+            type="checkbox"
+            checked={kort}
+            onChange={(e) => setKort(e.target.checked)}
+            className="mt-1"
+          />
+          <span>Korte vragenlijst, voor een online gesprek</span>
+        </label>
+        <p className="mt-1.5 text-xs text-[#C4A4A0]">
+          Negen vragen in plaats van het hele intakeformulier. Dit gaat vanzelf mee na een betaald online gesprek;
+          vink het hier alleen aan als je zo&#8217;n lijst met de hand wilt versturen.
         </p>
       </div>
 
