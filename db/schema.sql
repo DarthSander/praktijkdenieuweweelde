@@ -305,3 +305,7 @@ alter table gesprek_boekingen add column if not exists momenten text[];
 
 -- Een verkorte vragenlijst, voor het eenmalige online gesprek.
 alter table intake_invites add column if not exists kort boolean not null default false;
+
+-- Wanneer de bevestigingsmail met de vragenlijst is verstuurd. Blijft leeg als
+-- dat misliep, zodat dat in het beheer te zien is.
+alter table gesprek_boekingen add column if not exists vragenlijst_verstuurd_at timestamptz;

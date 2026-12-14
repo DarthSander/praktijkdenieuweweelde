@@ -13,6 +13,7 @@ type Rij = {
   samenstelling: "samen" | "alleen";
   toelichting: string | null;
   momenten: string[] | null;
+  vragenlijst_verstuurd_at: Date | null;
   bedrag_cent: number;
 };
 
@@ -54,7 +55,7 @@ export default async function GesprekkenOverzicht() {
   try {
     const sql = getSql();
     rijen = (await sql`
-      select id, created_at, status, naam, email, samenstelling, toelichting, momenten, bedrag_cent
+      select id, created_at, status, naam, email, samenstelling, toelichting, momenten, vragenlijst_verstuurd_at, bedrag_cent
       from gesprek_boekingen
       where status <> 'wacht_op_betaling'
          or created_at > now() - interval '2 hours'
@@ -105,6 +106,20 @@ export default async function GesprekkenOverzicht() {
               {r.momenten && r.momenten.length > 0 && (
                 <p className="mt-2 text-sm text-[#5E524F]">
                   <span className="text-[#C4A4A0]">Kan op:</span> {r.momenten.join(" \u00b7 ")}
+                </p>
+              )}
+              {r.status !== "wacht_op_betaling" && (
+                <p className="mt-2 text-sm">
+                  {r.vragenlijst_verstuurd_at ? (
+                    <span className="text-green-700">
+                      Vragenlijst verstuurd op {tijd(r.vragenlijst_verstuurd_at)}
+                    </span>
+                  ) : (
+                    <span className="text-red-600">
+                      Vragenlijst niet verstuurd. Stuur hem met de hand via Intake, met het vinkje
+                      &#8220;Korte vragenlijst&#8221;.
+                    </span>
+                  )}
                 </p>
               )}
               <p className="mt-2 text-xs text-[#C4A4A0]">

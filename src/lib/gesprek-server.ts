@@ -49,7 +49,11 @@ export async function markeerBetaald(mollieId: string): Promise<"betaald" | "gen
       link: `${site}/intake/${rawToken}`,
       teksten: UITNODIGING_GESPREK.nl,
     });
+    await sql`
+      update gesprek_boekingen set vragenlijst_verstuurd_at = now() where id = ${boeking.id}
+    `;
   } catch (err) {
+    // De kolom blijft leeg, en dat is precies wat het beheer laat zien.
     console.error("Bevestigingsmail met vragenlijst mislukt", err);
   }
   try {

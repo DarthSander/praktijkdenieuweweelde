@@ -12,6 +12,7 @@ type InviteListRow = {
   expires_at: Date;
   used_at: Date | null;
   submission_id: string | null;
+  kort: boolean;
 };
 
 function statusLabel(
@@ -34,7 +35,7 @@ export default async function AdminIntakePage() {
   try {
     const sql = getSql();
     invites = (await sql`
-      select id, created_at, client_name, client_email, expires_at, used_at, submission_id
+      select id, created_at, client_name, client_email, expires_at, used_at, submission_id, kort
       from intake_invites
       order by created_at desc
       limit 25
@@ -94,6 +95,9 @@ export default async function AdminIntakePage() {
                       <div className="min-w-0">
                         <p className="text-[#5E524F] font-medium">
                           {row.client_name || "—"}
+                          {row.kort && (
+                            <span className="ml-2 text-xs font-normal text-[#946B66]">korte vragenlijst</span>
+                          )}
                         </p>
                         <p className="text-[#5E524F]/70 text-sm break-all">
                           {row.client_email}
@@ -142,6 +146,9 @@ export default async function AdminIntakePage() {
                       <tr key={row.id} className="border-b border-[#F5F0EB] last:border-0">
                         <td className="px-4 py-3 text-[#5E524F]">
                           {row.client_name || "—"}
+                          {row.kort && (
+                            <span className="ml-2 text-xs text-[#946B66]">korte vragenlijst</span>
+                          )}
                         </td>
                         <td className="px-4 py-3 text-[#5E524F]">{row.client_email}</td>
                         <td className="px-4 py-3 text-[#5E524F]/70">
