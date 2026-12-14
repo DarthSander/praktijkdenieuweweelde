@@ -446,13 +446,13 @@ export const KORT_TEKSTEN: Record<Taal, { kop: string; intro: string; verstuur: 
   nl: {
     kop: "Vragenlijst voor ons gesprek",
     intro:
-      "Een paar vragen vooraf, zodat ik ons gesprek kan voorbereiden. Vul in wat je kwijt wilt; uitgebreid hoeft niet. Sluiten jullie samen aan, vul hem dan in zoals het voor jou klopt.",
+      "Een paar vragen vooraf, zodat ik ons gesprek kan voorbereiden. Vul in wat je kwijt wilt; uitgebreid hoeft niet. Sluiten jullie samen aan, vul hem dan samen in.",
     verstuur: "Verstuur",
   },
   en: {
     kop: "A few questions before we speak",
     intro:
-      "A few questions beforehand, so I can prepare our conversation. Write down what you want to share; it does not have to be extensive. If you are joining together, fill it in as it is true for you.",
+      "A few questions beforehand, so I can prepare our conversation. Write down what you want to share; it does not have to be extensive. If you are joining together, fill it in together.",
     verstuur: "Send",
   },
 };
