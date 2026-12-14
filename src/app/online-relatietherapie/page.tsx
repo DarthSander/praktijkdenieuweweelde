@@ -3,10 +3,11 @@ import { Clock, Monitor, Users } from "lucide-react";
 import AOSProvider from "@/components/AOSProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import LandingHero from "@/components/LandingHero";
 import RelatedLinks from "@/components/RelatedLinks";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-schema";
 import GesprekForm from "./GesprekForm";
+import { HeroBeeld, Komt, Stappen } from "./Beweging";
+import stijl from "./pagina.module.css";
 import { MINUTEN, bedragExclBtw, bedragInEuro } from "@/lib/gesprek";
 import { GESPREK_FAQS, gesprekFaqJsonLd } from "@/lib/gesprek-faq";
 import { isTestsleutel } from "@/lib/mollie";
@@ -96,135 +97,173 @@ export default function Pagina() {
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", item: "https://www.praktijkdenieuweweelde.nl" },
-              { name: "Eenmalig online gesprek", item: ADRES },
+              { name: "Online relatietherapie", item: ADRES },
             ]),
           ),
         }}
       />
       <AOSProvider>
         <Navbar />
-        <main>
-          <LandingHero
-            kicker="Eén afspraak, online"
-            h1={`Eén gesprek van ${MINUTEN} minuten`}
-            subtitle={INTRO}
-            image={BEELD}
-            imageAlt={BEELD_ALT}
-            ctaLabel="Afspraak maken"
-            ctaHref="#boeken"
-            ctaPrimair
-          />
+        <main className={stijl.pagina}>
+          <span className={`${stijl.vlek} ${stijl.vlekEen}`} aria-hidden="true" />
+          <span className={`${stijl.vlek} ${stijl.vlekTwee}`} aria-hidden="true" />
+          <span className={`${stijl.vlek} ${stijl.vlekDrie}`} aria-hidden="true" />
 
-          <section className="bg-white pt-10 pb-2">
+          {/* Hero: beeld met een sluier, en het glas erover. */}
+          <section className="relative min-h-[82vh] flex items-end overflow-hidden">
+            <HeroBeeld src={BEELD} alt={BEELD_ALT} />
+            <div className={stijl.heroSluier} aria-hidden="true" />
+            <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-40">
+              <Komt>
+                <div className={`${stijl.glas} rounded-[16px_56px_16px_56px] px-7 py-9 sm:px-12 sm:py-12 max-w-3xl`}>
+                  <p className="text-[#946B66] text-xs tracking-[0.18em] uppercase mb-4">
+                    Eén afspraak, online
+                  </p>
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] leading-[1.05] mb-5 text-balance max-w-[14ch]">
+                    Eén gesprek van {MINUTEN} minuten
+                  </h1>
+                  <p className="text-lg text-[#5E524F] leading-relaxed mb-8 max-w-2xl">{INTRO}</p>
+                  <a href="#boeken" className="btn-primary inline-block px-8 py-4 font-semibold">
+                    Afspraak maken
+                  </a>
+                </div>
+              </Komt>
+            </div>
+          </section>
+
+          {/* De drie feiten, als glazen pillen die net over de hero schuiven. */}
+          <section className="relative z-10 -mt-10">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid gap-4 sm:grid-cols-3">
-                {FEITEN.map(([Pictogram, kop, tekst]) => (
-                  <div
-                    key={kop}
-                    className="flex items-start gap-3 rounded-[10px_26px_10px_26px] border border-[#946B66]/15 bg-[#F5F0EB] px-5 py-4"
-                  >
-                    <Pictogram
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#946B66]"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-semibold text-[#6B6866]">{kop}</p>
-                      <p className="text-sm text-[#5E524F]">{tekst}</p>
+                {FEITEN.map(([Pictogram, kop, tekst], i) => (
+                  <Komt key={kop} vertraging={i * 90}>
+                    <div
+                      className={`${stijl.glas} ${stijl.kaart} h-full rounded-[12px_36px_12px_36px] px-6 py-5 flex items-start gap-3`}
+                    >
+                      <Pictogram className="mt-0.5 h-5 w-5 shrink-0 text-[#946B66]" aria-hidden="true" />
+                      <div>
+                        <p className="font-semibold text-[#6B6866]">{kop}</p>
+                        <p className="text-sm text-[#5E524F]">{tekst}</p>
+                      </div>
                     </div>
-                  </div>
+                  </Komt>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="bg-white py-14">
-            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-              <div>
-                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">
-                  Samen of alleen
-                </h2>
-                <p className="text-lg text-[#5E524F] leading-relaxed">
-                  Jullie kunnen samen deelnemen. Alleen aansluiten kan ook, en
-                  dat is net zo welkom. Dan gaat het gesprek over waar jij
-                  tegenaan loopt en over wat daarin jouw aandeel is.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">
-                  Dit gesprek staat op zichzelf
-                </h2>
-                <p className="text-lg text-[#5E524F] leading-relaxed">
-                  Blijkt dat één afspraak niet genoeg is, dan overleggen we aan
-                  het eind wat een passende vervolgstap kan zijn.
-                </p>
-              </div>
-
-              <div>
-                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">
-                  Hoe het gaat
-                </h2>
-                <ol className="space-y-4">
-                  {STAPPEN.map((stap, i) => (
-                    <li
-                      key={stap}
-                      className="flex gap-4 text-lg text-[#5E524F] leading-relaxed"
-                    >
-                      <span className="font-[family-name:var(--font-playfair)] text-2xl leading-none text-[#946B66]">
-                        {i + 1}
-                      </span>
-                      <span>{stap}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div id="boeken" className="scroll-mt-28">
-                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">
-                  Tarief
-                </h2>
-                <p className="text-lg text-[#5E524F] leading-relaxed mb-8">
-                  € {bedragInEuro()} inclusief btw, € {bedragExclBtw()}{" "}
-                  exclusief btw.
-                </p>
-                {uit ? (
-                  <div className="bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-8">
-                    <p className="text-[#5E524F] leading-relaxed">
-                      Het formulier staat even uit. Neem contact op via het
-                      contactformulier, dan plannen we het samen.
+          {/* Het eerste paneel leunt naar rechts. */}
+          <section className="relative mt-20">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className={`${stijl.paneel} ${stijl.glas}`} style={{ marginTop: 0 }}>
+                <div className="max-w-3xl space-y-10">
+                  <Komt>
+                    <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">
+                      Samen of alleen
+                    </h2>
+                    <p className="text-lg text-[#5E524F] leading-relaxed">
+                      Jullie kunnen samen deelnemen. Alleen aansluiten kan ook, en dat is net zo welkom. Dan gaat het
+                      gesprek over waar jij tegenaan loopt en over wat daarin jouw aandeel is.
                     </p>
-                  </div>
-                ) : (
-                  <GesprekForm />
-                )}
+                  </Komt>
+                  <Komt vertraging={80}>
+                    <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-3">
+                      Dit gesprek staat op zichzelf
+                    </h2>
+                    <p className="text-lg text-[#5E524F] leading-relaxed">
+                      Blijkt dat één afspraak niet genoeg is, dan overleggen we aan het eind wat een passende
+                      vervolgstap kan zijn.
+                    </p>
+                  </Komt>
+                </div>
               </div>
             </div>
           </section>
 
-          <section className="bg-white pb-14">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-6">
-              Veelgestelde vragen
-            </h2>
-            <dl className="space-y-6">
-              {GESPREK_FAQS.map(({ q, a }) => (
-                <div key={q}>
-                  <dt className="font-semibold text-[#6B6866] mb-1">{q}</dt>
-                  <dd className="text-[#5E524F] leading-relaxed">{a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+          {/* Het tweede paneel leunt de andere kant op en schuift eroverheen. */}
+          <section className="relative">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div
+                className={`${stijl.paneel} ${stijl.paneelAnders}`}
+                style={{ background: "#EDE6DD" }}
+              >
+                <Komt>
+                  <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-8">
+                    Hoe het gaat
+                  </h2>
+                </Komt>
+                <Stappen>
+                  {STAPPEN.map((stap, i) => (
+                    <li key={stap} className="pb-7 last:pb-0">
+                      <Komt vertraging={i * 110}>
+                        <div className="flex gap-5 items-start">
+                          <span className={stijl.stapNummer}>{i + 1}</span>
+                          <p className="text-lg text-[#5E524F] leading-relaxed pt-1">{stap}</p>
+                        </div>
+                      </Komt>
+                    </li>
+                  ))}
+                </Stappen>
+              </div>
+            </div>
+          </section>
 
-        <RelatedLinks
+          {/* Tarief en formulier. Het formulier zelf blijft wit, want daar moet
+              je in kunnen lezen en typen. */}
+          <section id="boeken" className="relative scroll-mt-28 pt-16 pb-4">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Komt>
+                <div className={`${stijl.glas} rounded-[16px_56px_16px_56px] overflow-hidden`}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-7 sm:px-10 pt-7 pb-6 border-b border-[#946B66]/12">
+                    <div>
+                      <p className="text-xs tracking-[0.18em] uppercase text-[#946B66] mb-1">Tarief</p>
+                      <p className="text-2xl font-[family-name:var(--font-playfair)] text-[#6B6866]">
+                        € {bedragInEuro()} <span className="text-base text-[#5E524F]">inclusief btw</span>
+                      </p>
+                    </div>
+                    <p className="text-sm text-[#5E524F]/70">€ {bedragExclBtw()} exclusief btw</p>
+                  </div>
+                  <div className="px-7 sm:px-10 py-8 bg-white/70">
+                    {uit ? (
+                      <p className="text-[#5E524F] leading-relaxed">
+                        Het formulier staat even uit. Neem contact op via het contactformulier, dan plannen we het
+                        samen.
+                      </p>
+                    ) : (
+                      <GesprekForm kaal />
+                    )}
+                  </div>
+                </div>
+              </Komt>
+            </div>
+          </section>
+
+          {/* Veelgestelde vragen, als glazen kaartjes. */}
+          <section className="relative pt-10 pb-20">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Komt>
+                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-playfair)] font-bold text-[#6B6866] mb-6">
+                  Veelgestelde vragen
+                </h2>
+              </Komt>
+              <dl className="space-y-4">
+                {GESPREK_FAQS.map(({ q, a }, i) => (
+                  <Komt key={q} vertraging={i * 90}>
+                    <div className={`${stijl.glas} ${stijl.kaart} rounded-[12px_36px_12px_36px] px-6 py-5`}>
+                      <dt className="font-semibold text-[#6B6866] mb-1">{q}</dt>
+                      <dd className="text-[#5E524F] leading-relaxed">{a}</dd>
+                    </div>
+                  </Komt>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+          <RelatedLinks
             heading="Lees verder"
             intro="Hoe IBCT werkt, waar ik aan huis kom en wat jullie kunnen verwachten."
             landings={["ibct-relatietherapie", "relatietherapie-aan-huis"]}
-            posts={[
-              "wanneer-is-relatietherapie-zinvol",
-              "relatiecoach-of-relatietherapeut",
-            ]}
+            posts={["wanneer-is-relatietherapie-zinvol", "relatiecoach-of-relatietherapeut"]}
             background="white"
           />
         </main>

@@ -7,7 +7,7 @@ const invoer =
   "w-full rounded-xl border border-[#D4B5B1] bg-white px-4 py-3 text-[#5E524F] placeholder-[#C4A4A0] focus:border-[#946B66] focus:outline-none";
 const label = "block text-sm font-semibold text-[#6B6866] mb-1.5";
 
-export default function GesprekForm() {
+export default function GesprekForm({ kaal = false }: { kaal?: boolean }) {
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
   const [onveilig, setOnveilig] = useState<boolean | null>(null);
@@ -70,7 +70,14 @@ export default function GesprekForm() {
   }
 
   return (
-    <form onSubmit={verstuur} className="bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-8 space-y-5">
+    <form
+      onSubmit={verstuur}
+      className={
+        kaal
+          ? "space-y-5"
+          : "bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-8 space-y-5"
+      }
+    >
       <div className="hidden" aria-hidden="true">
         <label htmlFor="bedrijfsnaam2">Bedrijfsnaam</label>
         <input id="bedrijfsnaam2" name="bedrijfsnaam2" tabIndex={-1} autoComplete="off" />

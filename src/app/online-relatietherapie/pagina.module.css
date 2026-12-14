@@ -1,0 +1,174 @@
+/* Opmaak die alleen op deze pagina geldt. Een tweede laag over de huisstijl:
+ * dezelfde kleuren en letters, maar met glas, zachte overlappingen en rustige
+ * beweging. Alles wat beweegt staat uit zodra het systeem daarom vraagt. */
+
+.pagina {
+  --glas: rgba(255, 255, 255, 0.58);
+  --glas-rand: rgba(255, 255, 255, 0.72);
+  --schaduw: 0 24px 60px -32px rgba(94, 82, 79, 0.45);
+  position: relative;
+  overflow-x: clip;
+  background: var(--color-cream, #f5f0eb);
+}
+
+/* Zachte vlekken in de achtergrond. Groot, traag en bijna doorzichtig, zodat
+ * het glas iets heeft om overheen te liggen. */
+.vlek {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: drijf 28s ease-in-out infinite alternate;
+}
+.vlekEen {
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: -8vw;
+  right: -10vw;
+  background: radial-gradient(circle at 30% 30%, #e8d5d2, rgba(232, 213, 210, 0));
+}
+.vlekTwee {
+  width: 54vw;
+  height: 54vw;
+  max-width: 700px;
+  max-height: 700px;
+  top: 62vh;
+  left: -16vw;
+  background: radial-gradient(circle at 60% 40%, #d4b5b1, rgba(212, 181, 177, 0));
+  animation-delay: -9s;
+}
+.vlekDrie {
+  width: 40vw;
+  height: 40vw;
+  max-width: 520px;
+  max-height: 520px;
+  bottom: 6vh;
+  right: -8vw;
+  background: radial-gradient(circle at 40% 60%, #e0dddb, rgba(224, 221, 219, 0));
+  animation-delay: -17s;
+}
+
+@keyframes drijf {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, -40px, 0) scale(1.08); }
+}
+
+/* Het glas zelf. */
+.glas {
+  position: relative;
+  z-index: 1;
+  background: var(--glas);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid var(--glas-rand);
+  box-shadow: var(--schaduw);
+}
+
+/* Panelen die in elkaar overlopen: elk volgend blok schuift iets over het
+ * vorige heen en leunt de andere kant op. */
+.paneel {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px 56px 14px 56px;
+  margin-top: -40px;
+  padding: clamp(44px, 6vw, 88px) clamp(22px, 4vw, 56px) clamp(36px, 4.5vw, 64px);
+}
+.paneelAnders {
+  border-radius: 56px 14px 56px 14px;
+}
+
+/* Kaartjes die bij aanwijzen een stukje optillen. */
+.kaart {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  will-change: transform;
+}
+.kaart:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px -36px rgba(94, 82, 79, 0.55);
+}
+
+/* De hero: beeld met een sluier eroverheen, glas eronder. */
+.heroBeeld {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transform: translate3d(0, var(--verschuif, 0px), 0) scale(1.08);
+  will-change: transform;
+}
+.heroSluier {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 240, 235, 0.25) 0%,
+    rgba(245, 240, 235, 0.55) 45%,
+    rgba(245, 240, 235, 0.95) 100%
+  );
+}
+
+/* De lijn langs de stappen, die meeloopt met het scrollen. */
+.stappen {
+  position: relative;
+}
+.stappen::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: rgba(196, 164, 160, 0.3);
+  border-radius: 2px;
+}
+.stappen::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  width: 2px;
+  height: var(--gevuld, 0%);
+  background: #946b66;
+  border-radius: 2px;
+  transition: height 0.5s ease-out;
+}
+.stapNummer {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif, "Playfair Display", serif);
+  font-size: 15px;
+  color: #946b66;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(196, 164, 160, 0.5);
+}
+
+/* Rustig binnenkomen bij het scrollen. */
+.komt {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.komtBinnen {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlek { animation: none; }
+  .heroBeeld { transform: none; }
+  .kaart, .komt, .stappen::after { transition: none; }
+  .kaart:hover { transform: none; }
+  .komt { opacity: 1; transform: none; }
+}
