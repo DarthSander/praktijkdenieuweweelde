@@ -144,6 +144,10 @@ export default function Page() {
       <p>
         Plan een intakegesprek via het <Link href="/#contact">contactformulier</Link>. We kijken samen of IBCT bij jullie situatie past en welke eerste stappen passend zijn.
       </p>
+      <p>
+        Wil je hier eerst met iemand over praten zonder meteen een traject in te gaan, dan kan dat in{" "}
+        <Link href="/eenmalig-online-gesprek">&eacute;&eacute;n gesprek van 45 minuten</Link>, online via Teams.
+      </p>
 
       <div className="blog-sources">
         <h3>Bronnen</h3>

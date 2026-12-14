@@ -154,6 +154,11 @@ export default function Page() {
         Herkennen jullie wat jullie hier hebben gelezen? Neem gerust contact op via het{" "}
         <Link href="/#contact">contactformulier</Link>.
       </p>
+      <p>
+        Twijfel je of dit genoeg is voor therapie, dan kun je het ook eerst in{" "}
+        <Link href="/eenmalig-online-gesprek">&eacute;&eacute;n gesprek</Link> voorleggen. E&eacute;n afspraak van
+        45 minuten, online via Teams, zonder dat er een traject op volgt.
+      </p>
 
       <div className="blog-sources">
         <h3>Bronnen</h3>
