@@ -110,7 +110,7 @@ export default function Pagina() {
             subtitle={INTRO}
             image={BEELD}
             imageAlt={BEELD_ALT}
-            ctaLabel="Een moment afspreken"
+            ctaLabel="Afspraak maken"
             ctaHref="#boeken"
             ctaPrimair
           />
