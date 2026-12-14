@@ -24,13 +24,13 @@ const INTRO =
 // Bewust zonder plaatsnaam: dit gesprek is niet aan Tilburg gebonden.
 export const metadata: Metadata = {
   title: {
-    absolute: "Eenmalig online gesprek | 45 minuten met een relatietherapeut",
+    absolute: "Online relatietherapie | Eén gesprek van 45 minuten",
   },
   description:
     "Een online gesprek van 45 minuten via Teams, samen of alleen. Geen traject. € 115 inclusief btw.",
   alternates: { canonical: ADRES },
   openGraph: {
-    title: "Eenmalig online gesprek | 45 minuten met een relatietherapeut",
+    title: "Online relatietherapie | Eén gesprek van 45 minuten",
     description:
       "Een online gesprek van 45 minuten via Teams, samen of alleen. Geen traject. € 115 inclusief btw.",
     url: ADRES,
