@@ -34,6 +34,23 @@ const plans = [
     cta: "Afspraak maken",
     delay: "300",
   },
+  {
+    title: "Eenmalig online gesprek",
+    subtitle: "E\u00e9n gesprek via Teams, samen of alleen",
+    sessions: "Voor wie geen traject wil",
+    price: 115,
+    priceSuffix: ",-",
+    per: "/ 45 minuten",
+    inclBtw: "\u20ac 95,04 exclusief btw",
+    features: [
+      "Online via Teams",
+      "Samen of alleen aansluiten",
+      "E\u00e9n afspraak, geen traject",
+    ],
+    cta: "Een moment afspreken",
+    href: "/eenmalig-online-gesprek",
+    delay: "500",
+  },
 ];
 
 export default function Tarieven() {
@@ -45,7 +62,7 @@ export default function Tarieven() {
             Tarieven
           </h2>
         </div>
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto mt-12">
           {plans.map((plan) => (
             <div
               key={plan.title}
@@ -79,40 +96,20 @@ export default function Tarieven() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#contact"
+              <Link
+                href={plan.href ?? "#contact"}
                 className="block text-center px-6 py-3 rounded-full font-semibold transition-all duration-300 mt-auto btn-primary"
               >
                 {plan.cta}
-              </a>
+              </Link>
             </div>
           ))}
         </div>
 
-        <div className="max-w-4xl mx-auto mt-8 bg-white border border-[#946B66]/15 rounded-[10px_26px_10px_26px] p-6 md:p-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-          <div className="flex-1">
-            <h3 className="font-[family-name:var(--font-playfair)] text-lg text-[#6B6866] mb-1">
-              Geen behoefte aan begeleiding, wel een vraagstuk waar je hulp bij kunt gebruiken?
-            </h3>
-            <p className="text-sm text-[#5E524F]">
-              Dan kun je je vraag voorleggen. Je krijgt er een uitgewerkt antwoord op, zonder dat je een traject
-              ingaat. € 95 inclusief btw.
-            </p>
-          </div>
-          <Link
-            href="/online-relatieadvies"
-            className="btn-secondary inline-block text-center px-6 py-3 font-semibold flex-shrink-0"
-          >
-            Lees hoe het werkt
-          </Link>
-        </div>
 
-        <p className="text-center text-sm text-[#5E524F] mt-8">
-          Deze tarieven en de sessieduur van 75 minuten gelden vanaf 1 oktober 2026. Voor cliënten die reeds in behandeling zijn, blijven de oude tarieven van kracht.
-        </p>
 
         <p className="text-center text-xs text-[#C4A4A0] mt-3">
-          * De basisverzekering dekt het niet. Raadpleeg je aanvullende verzekering en je polisvoorwaarden om te kijken of je in aanmerking komt voor mogelijke vergoedingen. De bedragen in lichte druk zijn inclusief 21% btw.
+          * De basisverzekering dekt het niet. Raadpleeg je aanvullende verzekering en je polisvoorwaarden om te kijken of je in aanmerking komt voor mogelijke vergoedingen.
         </p>
       </div>
     </section>

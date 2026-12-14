@@ -51,7 +51,6 @@ const PRACTICE_INFO = `
 - IBCT-sessie: € 155 (75 min, aan huis, inclusief reiskosten binnen werkgebied)
 - Individuele relatietherapie: € 125 (60 min)
 - Online relatieadvies: € 95 inclusief btw (één voorgelegde vraag, schriftelijk antwoord binnen vijf werkdagen)
-- Voor cliënten die reeds in behandeling zijn, blijven de oude tarieven van kracht
 
 ## Werkwijze
 - IBCT (Integrative Behavioral Couple Therapy), evidence-based

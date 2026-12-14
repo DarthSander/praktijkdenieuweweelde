@@ -9,7 +9,6 @@ const BASE_URL = "https://www.praktijkdenieuweweelde.nl";
 const LANDING_LAST_UPDATED = new Date("2026-10-14");
 const LEGAL_LAST_UPDATED = new Date("2026-04-20");
 const SITE_LAUNCH_DATE = new Date("2026-04-20");
-const ONLINE_ADVIES_LIVE = new Date("2026-12-03");
 const GESPREK_LIVE = new Date("2026-12-14");
 const VACATURE_GEPLAATST = new Date("2026-12-10");
 
@@ -38,12 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: VACATURE_GEPLAATST,
       changeFrequency: "monthly",
       priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/online-relatieadvies`,
-      lastModified: ONLINE_ADVIES_LIVE,
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
     {
       url: `${BASE_URL}/eenmalig-online-gesprek`,

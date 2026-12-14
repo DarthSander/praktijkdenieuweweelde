@@ -36,7 +36,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat kost relatietherapie in Berkel-Enschot?",
-    a: "Een IBCT-sessie van 75 minuten kost €155 exclusief btw, inclusief reiskosten binnen het werkgebied. Deze tarieven en de sessieduur van 75 minuten gelden vanaf 1 oktober 2026. Voor cliënten die reeds in behandeling zijn, blijven de oude tarieven van kracht.",
+    a: "Een IBCT-sessie van 75 minuten kost €155 exclusief btw, inclusief reiskosten binnen het werkgebied.",
   },
   {
     q: "Hoeveel sessies zijn er meestal nodig?",

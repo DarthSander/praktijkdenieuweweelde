@@ -26,6 +26,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Het schriftelijke advies is vervangen door het eenmalige online
+        // gesprek. Dezelfde doelgroep, een vorm waar mensen wel op zoeken.
+        source: "/online-relatieadvies",
+        destination: "/eenmalig-online-gesprek",
+        permanent: true,
+      },
+      {
         // De Reeshof-pagina ging eerst op in de Tilburg-pagina. Die is op haar
         // beurt opgegaan in de homepage, dus allebei wijzen ze daar nu heen.
         // Een omleiding naar een omleiding kost Google een stap en levert niets.
