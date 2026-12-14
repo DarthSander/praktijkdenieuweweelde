@@ -277,3 +277,25 @@ create table if not exists advies_aanvragen (
 
 create index if not exists advies_created_idx on advies_aanvragen(created_at desc);
 create index if not exists advies_status_idx  on advies_aanvragen(status, created_at desc);
+
+-- Eenmalig online gesprek van 45 minuten. Na betaling mailt Eva zelf een
+-- paar momenten; er hoort geen leeslink bij zoals bij het online advies.
+create table if not exists gesprek_boekingen (
+  id                uuid primary key,
+  created_at        timestamptz not null default now(),
+  status            text not null default 'wacht_op_betaling'
+                    check (status in ('wacht_op_betaling','betaald','gepland','gehad','terugbetaald')),
+  naam              text not null,
+  email             text not null,
+  samenstelling     text not null check (samenstelling in ('samen','alleen')),
+  toelichting       text,
+  herroeping_akkoord boolean not null default false,
+  bedrag_cent       integer not null,
+  mollie_id         text unique,
+  betaald_at        timestamptz,
+  gepland_op        timestamptz,
+  notitie           text
+);
+
+create index if not exists gesprek_created_idx on gesprek_boekingen(created_at desc);
+create index if not exists gesprek_status_idx  on gesprek_boekingen(status, created_at desc);
