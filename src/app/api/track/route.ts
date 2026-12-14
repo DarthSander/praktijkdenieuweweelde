@@ -1,9 +1,11 @@
 // Neemt de meldingen van de lichte teller aan.
 //
 // Wat hier NIET gebeurt, en bewust niet: geen IP-adres opslaan, geen
-// plaatsnaam, geen leesduur, geen schuifgedrag, geen kenmerk dat langer leeft
-// dan het tabblad van de bezoeker. Daardoor is er geen toestemming vooraf
-// nodig. Wie daar iets aan toevoegt, moet de toestemmingsvraag terugzetten.
+// plaatsnaam, geen apparaat of browser, en geen kenmerk dat langer leeft dan
+// het tabblad van de bezoeker. Leesduur en schuifdiepte worden wel bewaard,
+// maar alleen binnen één bezoek. Daardoor is er geen toestemming vooraf nodig.
+// Wie hier een blijvend kenmerk aan toevoegt, of de gegevens doorgeeft aan een
+// ander bedrijf, moet de toestemmingsvraag terugzetten.
 import { randomUUID } from "node:crypto";
 import { after, type NextRequest } from "next/server";
 import { getSql } from "@/lib/db";
@@ -88,9 +90,14 @@ export async function POST(req: NextRequest) {
         returning (xmax = 0) as nieuw, landing_path, referrer, utm_source
       `) as { nieuw: boolean; landing_path: string; referrer: string | null; utm_source: string | null }[];
 
+      // De browser kiest het nummer van de weergave, zodat hij er straks de
+      // leesduur bij kan melden. Het slot hieronder kijkt altijd of die
+      // weergave bij dit bezoek hoort, dus verder reikt dat nummer niet.
+      const weergave = UUID_RE.test(String(data.weergave ?? "")) ? String(data.weergave) : randomUUID();
       await sql`
         insert into pageviews (id, visit_id, visitor_id, path, title)
-        values (${randomUUID()}, ${bezoek}, ${bezoek}, ${path}, ${title})
+        values (${weergave}, ${bezoek}, ${bezoek}, ${path}, ${title})
+        on conflict (id) do nothing
       `;
 
       // Alleen bij de eerste pagina van een bezoek een melding, anders piept
@@ -111,6 +118,25 @@ export async function POST(req: NextRequest) {
         });
       }
 
+      return new Response(null, { status: 204 });
+    }
+
+    if (data.type === "einde") {
+      const weergave = String(data.weergave ?? "");
+      if (!UUID_RE.test(weergave)) return new Response(null, { status: 400 });
+      const duur = Math.max(0, Math.min(Number(data.duur) || 0, 30 * 60_000));
+      const scroll = Math.max(0, Math.min(Number(data.scroll) || 0, 100));
+
+      // Alleen een weergave uit dit bezoek, en alleen omhoog: wie terugscrolt
+      // of de pagina opnieuw verbergt, maakt de meting niet kleiner.
+      await sql`
+        update pageviews
+        set duration_ms = greatest(duration_ms, ${Math.round(duur)}),
+            max_scroll_pct = greatest(max_scroll_pct, ${Math.round(scroll)}),
+            last_seen_at = now()
+        where id = ${weergave} and visit_id = ${bezoek}
+      `;
+      await sql`update visits set last_activity_at = now() where id = ${bezoek}`;
       return new Response(null, { status: 204 });
     }
 
