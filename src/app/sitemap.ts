@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: `${BASE_URL}/eenmalig-online-gesprek`,
+      url: `${BASE_URL}/online-relatietherapie`,
       lastModified: GESPREK_LIVE,
       changeFrequency: "monthly",
       priority: 0.8,

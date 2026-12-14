@@ -234,7 +234,7 @@ export default function Page() {
                 {
                   icon: Shield,
                   title: "Sessieduur",
-                  text: "Vanaf 1 oktober 2026 duurt een sessie 75 minuten.",
+                  text: "Een sessie duurt 75 minuten.",
                 },
                 {
                   icon: Heart,

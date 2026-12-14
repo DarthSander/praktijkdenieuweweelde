@@ -129,7 +129,7 @@ export default function Page() {
       <p>
         Woon je niet in de buurt van Tilburg, of wil je eerst &eacute;&eacute;n gesprek voordat je aan een traject
         begint, dan kan dat online. &Eacute;&eacute;n afspraak van 45 minuten via Teams, samen of alleen. Dat is{" "}
-        <Link href="/eenmalig-online-gesprek">het eenmalige online gesprek</Link>.
+        <Link href="/online-relatietherapie">het eenmalige online gesprek</Link>.
       </p>
 
       <h2>Herkennen jullie iets in dit verhaal?</h2>

@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       bedrag: bedragVoorMollie(),
       // Deze tekst komt op het bankafschrift. Bewust neutraal.
       omschrijving: "Online gesprek",
-      redirectUrl: `${url}/eenmalig-online-gesprek/bedankt?boeking=${id}`,
+      redirectUrl: `${url}/online-relatietherapie/bedankt?boeking=${id}`,
       webhookUrl: `${url}/api/gesprek/webhook`,
       aanvraagId: id,
     });

@@ -14,7 +14,7 @@ import { isTestsleutel } from "@/lib/mollie";
 // meebeweegt met de sleutel die op dat moment is ingesteld.
 export const dynamic = "force-dynamic";
 
-const ADRES = "https://www.praktijkdenieuweweelde.nl/eenmalig-online-gesprek";
+const ADRES = "https://www.praktijkdenieuweweelde.nl/online-relatietherapie";
 const BEELD = "/pampas-water.jpg";
 const BEELD_ALT = "Pampasgras aan het water";
 

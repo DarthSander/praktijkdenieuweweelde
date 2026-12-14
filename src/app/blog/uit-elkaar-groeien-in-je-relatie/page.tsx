@@ -156,7 +156,7 @@ export default function Page() {
       </p>
       <p>
         Twijfel je of dit genoeg is voor therapie, dan kun je het ook eerst in{" "}
-        <Link href="/eenmalig-online-gesprek">&eacute;&eacute;n gesprek</Link> voorleggen. E&eacute;n afspraak van
+        <Link href="/online-relatietherapie">&eacute;&eacute;n gesprek</Link> voorleggen. E&eacute;n afspraak van
         45 minuten, online via Teams, zonder dat er een traject op volgt.
       </p>
 

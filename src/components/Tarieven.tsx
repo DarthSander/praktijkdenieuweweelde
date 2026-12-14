@@ -48,7 +48,7 @@ const plans = [
       "E\u00e9n afspraak, geen traject",
     ],
     cta: "Een moment afspreken",
-    href: "/eenmalig-online-gesprek",
+    href: "/online-relatietherapie",
     delay: "500",
   },
 ];

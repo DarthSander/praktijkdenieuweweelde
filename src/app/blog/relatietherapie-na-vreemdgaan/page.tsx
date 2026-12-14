@@ -146,7 +146,7 @@ export default function Page() {
       </p>
       <p>
         Wil je hier eerst met iemand over praten zonder meteen een traject in te gaan, dan kan dat in{" "}
-        <Link href="/eenmalig-online-gesprek">&eacute;&eacute;n gesprek van 45 minuten</Link>, online via Teams.
+        <Link href="/online-relatietherapie">&eacute;&eacute;n gesprek van 45 minuten</Link>, online via Teams.
       </p>
 
       <div className="blog-sources">

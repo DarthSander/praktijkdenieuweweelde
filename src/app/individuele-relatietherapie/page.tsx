@@ -121,7 +121,7 @@ export default function Page() {
         </section>
 
         <LandingCTA
-          title="Tarief vanaf 1 oktober 2026: €125 per sessie · 60 minuten"
+          title="Tarief: €125 per sessie · 60 minuten"
           text="Een sessie duurt 60 minuten en vindt plaats bij jou thuis of op een externe praktijklocatie. Neem contact op om te bespreken of individuele relatietherapie passend is voor jouw situatie of plan direct een intakegesprek."
         />
 

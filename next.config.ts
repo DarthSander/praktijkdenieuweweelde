@@ -26,10 +26,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // Het adres heette eerst /eenmalig-online-gesprek. Niemand zoekt op
+        // "eenmalig"; op "online relatietherapie" wel.
+        source: "/eenmalig-online-gesprek",
+        destination: "/online-relatietherapie",
+        permanent: true,
+      },
+      {
         // Het schriftelijke advies is vervangen door het eenmalige online
         // gesprek. Dezelfde doelgroep, een vorm waar mensen wel op zoeken.
         source: "/online-relatieadvies",
-        destination: "/eenmalig-online-gesprek",
+        destination: "/online-relatietherapie",
         permanent: true,
       },
       {
