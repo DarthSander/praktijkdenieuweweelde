@@ -35,7 +35,7 @@ const plans = [
     delay: "300",
   },
   {
-    title: "Eenmalig online gesprek",
+    title: "Online relatietherapie",
     subtitle: "E\u00e9n gesprek via Teams, samen of alleen",
     sessions: "Voor wie geen traject wil",
     price: 115,
