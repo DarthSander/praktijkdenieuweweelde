@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { getSql } from "@/lib/db";
 import { isTestsleutel, maakBetaling } from "@/lib/mollie";
-import { BEDRAG_CENT, MAX, MIN_MOMENTEN, MOMENTEN, bedragVoorMollie, veld } from "@/lib/gesprek";
+import { ANDERS, BEDRAG_CENT, MAX, MOMENTEN, bedragVoorMollie, keuzeKlopt, veld } from "@/lib/gesprek";
 
 export const runtime = "nodejs";
 
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
   const toelichting = veld(body.toelichting, MAX.toelichting);
   const samenstelling = body.samenstelling === "alleen" ? "alleen" : "samen";
   const momenten = Array.isArray(body.momenten)
-    ? [...new Set(body.momenten.filter((d): d is string => typeof d === "string" && MOMENTEN.includes(d)))]
+    ? [...new Set(body.momenten.filter((d): d is string => typeof d === "string" && (MOMENTEN.includes(d) || d === ANDERS)))]
     : [];
   const herroeping = body.herroeping === true;
   const onveilig = body.onveilig === true;
@@ -60,9 +60,9 @@ export async function POST(req: NextRequest) {
   if (body.samenstelling !== "samen" && body.samenstelling !== "alleen") {
     return Response.json({ error: "Geef aan of je samen of alleen aansluit." }, { status: 400 });
   }
-  if (momenten.length < MIN_MOMENTEN) {
+  if (!keuzeKlopt(momenten)) {
     return Response.json(
-      { error: "Kruis minstens drie momenten aan, dan kan ik er een voorstellen." },
+      { error: "Kruis minstens drie momenten aan, of geef aan dat geen van deze tijden uitkomt." },
       { status: 400 },
     );
   }

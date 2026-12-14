@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { MAX, MIN_MOMENTEN, MOMENTEN } from "@/lib/gesprek";
+import { ANDERS, MAX, MOMENTEN, keuzeKlopt } from "@/lib/gesprek";
 
 const invoer =
   "w-full rounded-xl border border-[#D4B5B1] bg-white px-4 py-3 text-[#5E524F] placeholder-[#C4A4A0] focus:border-[#946B66] focus:outline-none";
@@ -16,8 +16,8 @@ export default function GesprekForm() {
   async function verstuur(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (bezig) return;
-    if (momenten.length < MIN_MOMENTEN) {
-      setFout("Kruis minstens drie momenten aan, dan kan ik er een voorstellen.");
+    if (!keuzeKlopt(momenten)) {
+      setFout("Kruis minstens drie momenten aan, of geef aan dat geen van deze tijden uitkomt.");
       return;
     }
     setBezig(true);
@@ -106,10 +106,13 @@ export default function GesprekForm() {
       </div>
 
       <fieldset>
-        <legend className={label}>Welke momenten passen? Kruis er minstens drie aan.</legend>
+        <legend className={label}>Welke momenten passen ongeveer? Kruis er minstens drie aan.</legend>
         <div className="grid gap-2 sm:grid-cols-2">
-          {MOMENTEN.map((moment) => (
-            <label key={moment} className="flex items-center gap-2 text-[#5E524F]">
+          {[...MOMENTEN, ANDERS].map((moment) => (
+            <label
+              key={moment}
+              className={`flex items-center gap-2 text-[#5E524F] ${moment === ANDERS ? "sm:col-span-2 mt-1" : ""}`}
+            >
               <input
                 type="checkbox"
                 checked={momenten.includes(moment)}
@@ -124,7 +127,8 @@ export default function GesprekForm() {
           ))}
         </div>
         <p className="mt-2 text-xs text-[#5E524F]/70">
-          {momenten.length} aangekruist. Hierop stuur ik je concrete data.
+          Dit is een indicatie. Komt geen van deze tijden uit, kruis dan de laatste optie aan; dan stemmen we samen
+          af wat wel kan.
         </p>
       </fieldset>
 

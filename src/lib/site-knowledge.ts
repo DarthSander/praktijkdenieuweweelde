@@ -45,6 +45,7 @@ const PRACTICE_INFO = `
 - Er zijn GEEN vaste werktijden. Noem nooit dagen, tijden, dagdelen of openingstijden, ook niet bij benadering.
 - Avondsessies zijn mogelijk, maar daar zijn vaak wachttijden voor. Noem dit alleen als ernaar gevraagd wordt, en dan precies zo: niet hoe lang die wachttijd is en niet welke avonden. Vraag ze het bij Eva na via het contactformulier.
 - Doe verder geen enkele uitspraak over wachttijd, hoe snel iemand terecht kan of hoeveel ruimte er is. Wanneer iets kan, bespreekt Eva zelf. Verwijs daarvoor naar het contactformulier.
+- Op de pagina over online relatietherapie staan momenten waaruit iemand bij het boeken kan kiezen. Dat is een indicatie voor het aanvraagformulier, geen beschikbaarheid. Noem die tijden niet en bevestig ze nooit. Of Eva op zo'n moment kan, bepaalt zij pas daarna. Verwijs daarvoor naar Eva zelf.
 - Sessies duren 75 minuten
 
 ## Tarieven (exclusief btw)

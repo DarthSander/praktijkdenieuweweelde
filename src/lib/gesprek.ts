@@ -19,19 +19,29 @@ export const REACTIE_WOORD = "meestal binnen één werkdag en uiterlijk binnen t
 export const MOMENTEN: string[] = [
   "Maandag 10:00",
   "Maandag 13:00",
-  "Maandag 19:30",
+  "Maandag 19:00",
   "Dinsdag 19:00",
+  "Woensdag 10:00",
+  "Woensdag 13:00",
+  "Woensdag 19:00",
   "Donderdag 10:00",
   "Donderdag 13:00",
-  "Donderdag 19:30",
+  "Donderdag 19:00",
   "Vrijdag 10:00",
-  "Vrijdag 13:00",
-  "Vrijdag 19:30",
   "Zaterdag 13:00",
 ];
 
+/** Wie aan geen van deze tijden kan, kruist dit aan en hoeft er verder geen te kiezen. */
+export const ANDERS = "Geen van deze tijden komt uit";
+
 /** Zo veel moeten er minstens aangekruist zijn, anders valt er niets te kiezen. */
 export const MIN_MOMENTEN = 3;
+
+/** Of de keuze klopt: drie momenten, of de melding dat geen enkele tijd uitkomt. */
+export function keuzeKlopt(gekozen: string[]): boolean {
+  if (gekozen.includes(ANDERS)) return true;
+  return gekozen.filter((m) => MOMENTEN.includes(m)).length >= MIN_MOMENTEN;
+}
 
 /** De maximale lengte per veld. Het formulier bewaakt dezelfde grenzen. */
 export const MAX = {

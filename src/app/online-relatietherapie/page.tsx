@@ -73,7 +73,7 @@ const FEITEN: [typeof Clock, string, string][] = [
 
 const STAPPEN: string[] = [
   "Je betaalt vooraf en kruist aan welke momenten je passen.",
-  "Ik mail je concrete data op die momenten, met een korte vragenlijst erbij. Meestal binnen één werkdag, uiterlijk binnen twee.",
+  "Ik mail je concrete data, met een korte vragenlijst erbij. Meestal binnen één werkdag, uiterlijk binnen twee.",
   "Die vragenlijst lees ik voordat we elkaar spreken.",
 ];
 
