@@ -84,7 +84,7 @@ export default function GesprekForm() {
         <div>
           <label className={label} htmlFor="email">Je e-mailadres</label>
           <input id="email" name="email" type="email" required maxLength={MAX.email} className={invoer} />
-          <p className="mt-1.5 text-xs text-[#5E524F]/70">Hierop stuur ik de momenten en het vragenformulier.</p>
+          <p className="mt-1.5 text-xs text-[#5E524F]/70">Hierop stuur ik de data en het vragenformulier.</p>
         </div>
       </div>
 
