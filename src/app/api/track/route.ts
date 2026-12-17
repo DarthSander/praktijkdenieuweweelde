@@ -18,6 +18,11 @@ const BOT_RE =
   /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link|whatsapp|telegram|preview|lighthouse|headless|pingdom|uptime|monitor|curl|wget|python-requests|axios|node-fetch/i;
 const MAX_BODY = 8_000;
 
+/** Adressen waar scanners naar zoeken. Die bestaan hier niet en tellen niet mee,
+ *  ook niet als de scanner zich voordoet als een gewone browser. */
+const SCAN_RE =
+  /\.(php|asp|aspx|jsp|env|git|sql|bak|zip|tar|gz|cgi)(\?|$)|sitemap[-_]|wp-|wordpress|xmlrpc|phpmyadmin|\/\.well-known\/(?!security)|\/(vendor|cgi-bin|owa|autodiscover)\//i;
+
 function str(v: unknown, max: number): string | null {
   return typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
 }
@@ -63,6 +68,7 @@ export async function POST(req: NextRequest) {
     if (data.type === "pageview") {
       const path = str(data.path, 300);
       if (!path) return new Response(null, { status: 400 });
+      if (SCAN_RE.test(path)) return new Response(null, { status: 204 });
       const title = str(data.title, 200);
       const referrer = str(data.referrer, 300);
       const zoekreeks = str(data.zoekreeks, 300);

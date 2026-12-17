@@ -34,6 +34,10 @@ function bezoekId(): string | null {
 }
 
 function meetbaar(pad: string): boolean {
+  // Een adres dat niet bestaat is geen bezoek. De 404-pagina laat dat weten
+  // met een leeg merkje, want scanners die naar WordPress-adressen zoeken
+  // kwamen anders gewoon in de cijfers terecht.
+  if (typeof document !== "undefined" && document.querySelector("[data-niet-gevonden]")) return false;
   return !pad.startsWith("/admin") && !pad.startsWith("/api") && !pad.startsWith("/intake/") && !pad.startsWith("/advies/");
 }
 
