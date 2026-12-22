@@ -1,5 +1,5 @@
 import { getSql } from "@/lib/db";
-import { referrerLabel, timeAgo } from "@/lib/visitor-format";
+import { formatDuration, referrerLabel, timeAgo } from "@/lib/visitor-format";
 import AutoRefresh from "./AutoRefresh";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +18,8 @@ type Bezoek = {
   utm_source: string | null;
   country: string | null;
   paginas: number;
+  tijd_ms: number;
+  gelezen: number | null;
   aanvraag: boolean;
 };
 
@@ -60,6 +62,8 @@ export default async function AnalysePage() {
         select v.id, v.started_at, v.last_activity_at, v.landing_path, v.current_path,
                v.referrer, v.utm_source, v.country,
                (select count(*) from pageviews p where p.visit_id = v.id)::int as paginas,
+               (select coalesce(sum(p.duration_ms), 0) from pageviews p where p.visit_id = v.id)::float8 as tijd_ms,
+               (select round(avg(p.max_scroll_pct)) from pageviews p where p.visit_id = v.id)::int as gelezen,
                exists (select 1 from leads l where l.visit_id = v.id) as aanvraag
         from visits v
         order by v.last_activity_at desc
@@ -110,6 +114,9 @@ export default async function AnalysePage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="font-semibold text-[#5E524F] truncate">{b.landing_path}</span>
+                      {b.country && (
+                        <span className="text-xs text-[#5E524F]/50 shrink-0">{b.country}</span>
+                      )}
                       {b.aanvraag && (
                         <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-[#E8D5D2] text-[#6B6866]">
                           aanvraag
@@ -137,12 +144,14 @@ export default async function AnalysePage() {
                       <dd className="text-[#5E524F] truncate">{b.current_path ?? "—"}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-[#C4A4A0]">Pagina&apos;s</dt>
-                      <dd className="text-[#5E524F]">{b.paginas}</dd>
+                      <dt className="text-xs text-[#C4A4A0]">Pagina&apos;s &middot; tijd</dt>
+                      <dd className="text-[#5E524F]">
+                        {b.paginas} &middot; {formatDuration(b.tijd_ms)}
+                      </dd>
                     </div>
-                    <div className="min-w-0">
-                      <dt className="text-xs text-[#C4A4A0]">Land</dt>
-                      <dd className="text-[#5E524F] truncate">{b.country ?? "—"}</dd>
+                    <div>
+                      <dt className="text-xs text-[#C4A4A0]">Gelezen</dt>
+                      <dd className="text-[#5E524F]">{b.gelezen === null ? "—" : `${b.gelezen}%`}</dd>
                     </div>
                   </dl>
                 </li>
