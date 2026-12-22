@@ -309,3 +309,22 @@ alter table intake_invites add column if not exists kort boolean not null defaul
 -- Wanneer de bevestigingsmail met de vragenlijst is verstuurd. Blijft leeg als
 -- dat misliep, zodat dat in het beheer te zien is.
 alter table gesprek_boekingen add column if not exists vragenlijst_verstuurd_at timestamptz;
+
+-- Berichten uit het contactformulier. Die gingen eerder rechtstreeks vanuit de
+-- browser naar de mail, dus een mislukte bezorging betekende een verdwenen
+-- aanvraag. Nu staan ze eerst hier en gaat de mail daarna pas weg.
+create table if not exists contact_berichten (
+  id                uuid primary key,
+  created_at        timestamptz not null default now(),
+  naam              text not null,
+  email             text not null,
+  telefoon          text,
+  partner           text,
+  bericht           text,
+  pad               text,
+  mail_verstuurd_at timestamptz,
+  afgehandeld_at    timestamptz
+);
+
+create index if not exists contact_created_idx on contact_berichten(created_at desc);
+create index if not exists contact_open_idx    on contact_berichten(afgehandeld_at, created_at desc);

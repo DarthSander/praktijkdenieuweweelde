@@ -18,32 +18,37 @@ export default function Contact() {
     const form = e.target as HTMLFormElement;
 
     const data = {
-      access_key: "cd65f5d3-eb8f-4281-91e1-94e7d38bd740",
-      name: (form.elements.namedItem("naam") as HTMLInputElement).value,
+      naam: (form.elements.namedItem("naam") as HTMLInputElement).value,
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      message: (form.elements.namedItem("bericht") as HTMLTextAreaElement).value,
+      bericht: (form.elements.namedItem("bericht") as HTMLTextAreaElement).value,
       partner: (form.elements.namedItem("partner") as HTMLInputElement).value,
       telefoon: (form.elements.namedItem("telefoon") as HTMLInputElement).value,
       botcheck: (form.elements.namedItem("botcheck") as HTMLInputElement).checked,
-      subject: "Nieuw contactverzoek via de website",
-      from_name: "Relatiepraktijk de Nieuwe Weelde",
+      pad: window.location.pathname,
     };
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      // Via de eigen server, zodat het bericht eerst wordt opgeslagen en daarna
+      // pas gemaild. Een mail die niet aankomt kost zo geen aanvraag meer.
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
 
-      const json = await res.json();
+      let json: { ok?: boolean; error?: string } = {};
+      try {
+        json = await res.json();
+      } catch {
+        json = {};
+      }
 
-      if (json.success) {
+      if (res.ok && json.ok) {
         setStatus("success");
         reportLead("contact");
         form.reset();
       } else {
-        setErrorMsg(json.message || "Er ging iets mis. Probeer het later opnieuw.");
+        setErrorMsg(json.error || "Er ging iets mis. Probeer het later opnieuw.");
         setStatus("error");
       }
     } catch {
