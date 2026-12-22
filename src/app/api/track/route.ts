@@ -121,7 +121,11 @@ export async function POST(req: NextRequest) {
     }
 
     if (data.type === "lead") {
-      const kind = data.kind === "intake" ? "intake" : "contact";
+      // Alleen deze twee, en verder niets. Stond hier eerder een standaard op
+      // "contact", waardoor elk onbekend bericht naar dit openbare eindpunt als
+      // contactaanvraag in de cijfers belandde.
+      const kind = data.kind === "intake" || data.kind === "contact" ? data.kind : null;
+      if (!kind) return new Response(null, { status: 400 });
       const path = str(data.path, 300);
       await sql`
         insert into leads (id, visitor_id, visit_id, kind, path)
