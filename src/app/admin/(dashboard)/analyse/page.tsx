@@ -18,7 +18,7 @@ type Bezoek = {
   utm_source: string | null;
   country: string | null;
   paginas: number;
-  aanvraag: boolean;
+  aanvraag: string | null;
 };
 
 type Cijfers = {
@@ -60,7 +60,8 @@ export default async function AnalysePage() {
         select v.id, v.started_at, v.last_activity_at, v.landing_path, v.current_path,
                v.referrer, v.utm_source, v.country,
                (select count(*) from pageviews p where p.visit_id = v.id)::int as paginas,
-               exists (select 1 from leads l where l.visit_id = v.id) as aanvraag
+               (select string_agg(distinct l.kind, ' + ' order by l.kind)
+                  from leads l where l.visit_id = v.id) as aanvraag
         from visits v
         order by v.last_activity_at desc
         limit 60
@@ -112,7 +113,11 @@ export default async function AnalysePage() {
                       <span className="font-semibold text-[#5E524F] truncate">{b.landing_path}</span>
                       {b.aanvraag && (
                         <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-[#E8D5D2] text-[#6B6866]">
-                          aanvraag
+                          {b.aanvraag === "contact"
+                            ? "contactbericht"
+                            : b.aanvraag === "intake"
+                              ? "intakeformulier"
+                              : b.aanvraag}
                         </span>
                       )}
                     </div>
