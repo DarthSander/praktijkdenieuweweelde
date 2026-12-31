@@ -1,11 +1,11 @@
 // E-mail voor de intake-flow via Strato SMTP (nodemailer).
-// Het contactformulier blijft via Web3Forms (src/lib/email.ts) lopen.
+// Ook de meldingen aan Eva lopen hierlangs (src/lib/email.ts).
 import nodemailer, { type Transporter } from "nodemailer";
 import { UITNODIGING, type Taal, type Uitnodiging } from "@/lib/intake-teksten";
 
 let transporter: Transporter | null = null;
 
-function getTransport(): Transporter {
+export function getTransport(): Transporter {
   if (transporter) return transporter;
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
@@ -34,7 +34,7 @@ function getTransport(): Transporter {
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.praktijkdenieuweweelde.nl").replace(/\/$/, "");
 
 // Strato verlangt dat het From-adres het geauthenticeerde postvak is.
-function getFrom(): string {
+export function getFrom(): string {
   const explicit = process.env.SMTP_FROM;
   if (explicit) return explicit;
   const user = process.env.SMTP_USER ?? "Info@praktijkdenieuweweelde.nl";

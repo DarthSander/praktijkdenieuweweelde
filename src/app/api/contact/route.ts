@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
   try {
     await sendNotificationEmail({
       subject: "Nieuw contactverzoek via de website",
+      replyTo: email || undefined,
       body: [
         `Van: ${naam}`,
         partner ? `Partner: ${partner}` : null,
