@@ -145,7 +145,7 @@ export default function AdminNav({ vapidPublicKey }: { vapidPublicKey: string })
   return (
     <div className="border-t border-white/15">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 py-2">
-        <nav className="flex gap-1">
+        <nav className="flex flex-wrap gap-1">
           {TABS.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
