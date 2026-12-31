@@ -1,31 +1,25 @@
-// Verstuurt e-mail via Web3Forms (zelfde route als het contactformulier).
-// Zet optioneel WEB3FORMS_ACCESS_KEY in env om de key te overschrijven.
-
-const FALLBACK_KEY = "cd65f5d3-eb8f-4281-91e1-94e7d38bd740";
+// Meldingen aan Eva gaan via haar eigen mailserver, dezelfde die de
+// intakemails verstuurt. Hiervoor liep dit via Web3Forms. Dat account
+// nam niets meer aan, waardoor contactverzoeken, adviesaanvragen en
+// boekingen wel werden opgeslagen maar nooit gemeld werden.
+import { getFrom, getTransport } from "@/lib/intake-mail";
 
 type SendArgs = {
   subject: string;
   body: string;
-  fromName?: string;
-  toEmail?: string; // override; standaard via Web3Forms naar Eva's account
+  toEmail?: string; // standaard EVA_EMAIL, anders MAIL_TO, anders het SMTP-postvak
+  replyTo?: string; // zodat Antwoorden in de mail bij de afzender uitkomt
 };
 
-export async function sendNotificationEmail({ subject, body, fromName, toEmail }: SendArgs) {
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY ?? FALLBACK_KEY;
-  const payload: Record<string, unknown> = {
-    access_key: accessKey,
-    subject,
-    message: body,
-    from_name: fromName ?? "Relatiepraktijk de Nieuwe Weelde",
-  };
-  if (toEmail) payload.to = toEmail;
+export async function sendNotificationEmail({ subject, body, toEmail, replyTo }: SendArgs) {
+  const to = toEmail || process.env.EVA_EMAIL || process.env.MAIL_TO || process.env.SMTP_USER;
+  if (!to) throw new Error("Geen ontvanger voor de melding (EVA_EMAIL/MAIL_TO/SMTP_USER).");
 
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload),
+  await getTransport().sendMail({
+    from: getFrom(),
+    to,
+    replyTo,
+    subject,
+    text: body,
   });
-  if (!res.ok) throw new Error(`web3forms HTTP ${res.status}`);
-  const json = (await res.json()) as { success?: boolean; message?: string };
-  if (!json.success) throw new Error(json.message ?? "web3forms error");
 }
