@@ -36,7 +36,7 @@ export default function Contact() {
         body: JSON.stringify(data),
       });
 
-      let json: { ok?: boolean; error?: string } = {};
+      let json: { ok?: boolean; error?: string; opgeslagen?: boolean } = {};
       try {
         json = await res.json();
       } catch {
@@ -45,7 +45,9 @@ export default function Contact() {
 
       if (res.ok && json.ok) {
         setStatus("success");
-        reportLead("contact");
+        // Niet meetellen wat niet is opgeslagen: een robot die het verborgen
+        // vinkje aanzet krijgt wel "gelukt" terug, maar is geen aanvraag.
+        if (json.opgeslagen !== false) reportLead("contact");
         form.reset();
       } else {
         setErrorMsg(json.error || "Er ging iets mis. Probeer het later opnieuw.");
