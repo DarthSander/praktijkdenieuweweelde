@@ -16,6 +16,22 @@ type Rij = {
   afgehandeld_at: Date | null;
 };
 
+type Aanvraag = { created_at: Date; kind: string; path: string | null };
+
+/** Vanaf deze datum slaat de site het bericht zelf op. Daarvoor ging het
+ *  rechtstreeks naar Web3Forms en bleef er hier niets van over. */
+const OPSLAG_VANAF = new Date("2026-12-22T00:00:00+01:00");
+
+const volleDatum = (d: Date) =>
+  new Date(d).toLocaleString("nl-NL", {
+    timeZone: "Europe/Amsterdam",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
 const tijd = (d: Date) =>
   new Date(d).toLocaleString("nl-NL", {
     timeZone: "Europe/Amsterdam",
@@ -57,6 +73,23 @@ export default async function BerichtenOverzicht() {
     misging = true;
   }
 
+  // Elke aangenomen aanvraag staat geregistreerd, ook die van voor de opslag.
+  // Daar hebben we geen tekst van, maar wel het bestaan en het tijdstip.
+  let aanvragen: Aanvraag[] = [];
+  try {
+    const sql = getSql();
+    aanvragen = (await sql`
+      select created_at, kind, path
+      from leads
+      where created_at > now() - interval '12 months'
+      order by created_at desc
+      limit 400
+    `) as Aanvraag[];
+  } catch (err) {
+    console.error("Kon de geregistreerde aanvragen niet laden", err);
+  }
+
+  const zonderTekst = aanvragen.filter((a) => new Date(a.created_at) < OPSLAG_VANAF).length;
   const open = rijen.filter((r) => !r.afgehandeld_at).length;
 
   return (
@@ -137,6 +170,33 @@ export default async function BerichtenOverzicht() {
             </li>
           ))}
         </ul>
+      )}
+
+      {aanvragen.length > 0 && (
+        <section className="bg-white rounded-2xl shadow-sm p-4">
+          <h2 className="font-semibold text-[#5E524F]">Geregistreerde aanvragen</h2>
+          <p className="mt-1 text-sm text-[#5E524F]/70">
+            {aanvragen.length} keer heeft het formulier in de afgelopen twaalf maanden een aanvraag
+            aangenomen.{" "}
+            {zonderTekst > 0
+              ? `Van ${zonderTekst} daarvan is alleen deze regel bewaard: tot 22 december ging de tekst rechtstreeks naar Web3Forms. Staat zo'n aanvraag niet in je postvak, dan is dit alles wat er nog van is.`
+              : "Van alle aanvragen staat de tekst hierboven."}
+          </p>
+          <ul className="mt-3 divide-y divide-[#EDE6DD] text-sm">
+            {aanvragen.map((a, i) => (
+              <li key={i} className="py-1.5 flex flex-wrap items-baseline gap-x-3">
+                <span className="text-[#5E524F] tabular-nums">{volleDatum(a.created_at)}</span>
+                <span className="text-[#5E524F]/70">
+                  {a.kind === "intake" ? "intakeformulier" : "contactformulier"}
+                </span>
+                {a.path && <span className="text-[#C4A4A0]">via {a.path}</span>}
+                {new Date(a.created_at) < OPSLAG_VANAF && (
+                  <span className="text-[#C4A4A0]">geen tekst bewaard</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );
