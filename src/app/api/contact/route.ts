@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Het vinkje dat alleen een robot aanzet.
-  if (body.botcheck === true) return Response.json({ ok: true });
+  if (body.botcheck === true) return Response.json({ ok: true, opgeslagen: false });
 
   const naam = veld(body.naam, MAX.naam);
   const email = veld(body.email, MAX.email);
