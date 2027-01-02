@@ -40,11 +40,11 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Mag ons kind er bij zijn als het nog heel klein is?",
-    a: "Een baby die slaapt of in de wipstoel ligt kan prima. Voor peuters en oudere kinderen adviseer ik een moment dat zij slapen of bij oma zijn, zodat jullie met volle aandacht kunnen werken. In het intakegesprek kijken we wat voor jullie realistisch is.",
+    a: "Een baby die slaapt of in de wipstoel ligt kan prima. Voor peuters en oudere kinderen werkt het beter als zij slapen of even ergens anders zijn, zodat jullie met volle aandacht kunnen werken. In het intakegesprek kijken we wat voor jullie realistisch is.",
   },
   {
     q: "Wij ruziën veel meer sinds de baby. Betekent dat dat er iets mis is?",
-    a: "Niet per se. Als het draagvermogen van allebei de partners dichtknijpt door slaapgebrek, wordt bijna alles een trigger. Dat is geen karakterfout, dat is hoe jullie stresssysteem werkt onder druk. We kijken hoe jullie dat samen weer kunnen verruimen.",
+    a: "Niet per se. Bij slaapgebrek kunnen jullie allebei minder hebben. Kleine dingen zijn dan al genoeg om het te laten oplopen. We kijken waar jullie samen weer ruimte kunnen maken.",
   },
   {
     q: "Kan ik ook alleen komen als mijn partner nog niet klaar is voor therapie?",
@@ -120,10 +120,10 @@ export default function Page() {
               {[
                 {
                   title: "Kort lontje door slaaptekort",
-                  text: "Wat jullie vroeger met een glimlach konden wegwuiven, wordt nu een irritatie. Dat ligt niet aan jullie karakter. Bij slaaptekort krimpt jullie draagvermogen, waardoor zelfs kleine dingen als trigger gaan werken.",
+                  text: "Wat jullie vroeger konden wegwuiven, wordt nu een irritatie. Dat ligt niet aan jullie karakter. Bij slaaptekort is er bij allebei minder rek. Dan wordt een kleine opmerking al groot.",
                 },
                 {
-                  title: "Ongelijke verdeling die schuurt",
+                  title: "Ongelijke verdeling die wringt",
                   text: "De een heeft het gevoel altijd de mentale last te dragen, de ander voelt zich onzichtbaar in wat hij of zij juist wel doet. Niemand voelt zich gezien, en dat stapelt zich op.",
                 },
                 {

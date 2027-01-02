@@ -71,7 +71,7 @@ export default function Page() {
 
       <h3>Fase 2: Acceptatie en verandering (5–15 sessies)</h3>
       <p>
-        Dit is het hart van de therapie. We werken met twee kerninterventies: empathisch verbinden en gezamenlijke afstand nemen (samen naar het patroon kijken). Daarnaast oefenen jullie met kleine gedragingen die helpen om verbinding te herstellen. In deze fase zie je vaak beweging: de ene week voelt het lichter, de volgende week schuurt het weer. Dat hoort erbij.
+        Dit is het hart van de therapie. We werken met twee kerninterventies: empathisch verbinden en gezamenlijke afstand nemen (samen naar het patroon kijken). Daarnaast oefenen jullie met kleine gedragingen die helpen om verbinding te herstellen. In deze fase zie je vaak beweging: de ene week voelt het lichter, de volgende week gaat het weer moeizaam. Dat hoort erbij.
       </p>
 
       <h3>Fase 3: Afronden en bestendigen (2–3 sessies)</h3>
